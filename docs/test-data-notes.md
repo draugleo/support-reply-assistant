@@ -8,7 +8,23 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | --- | --- | --- |
 | `corpus/policies/` | 12 | Done (2026-12-03) |
 | `corpus/products/` | 25 | Done (2026-12-03) |
-| `corpus/tickets/` | 0 | To do: about 200 past resolved tickets |
+| `corpus/tickets/` | 5 files, 40 tickets (FT-10001 to FT-10040) | In progress: about 200 planned, about 40 per session |
+
+## Ticket batches
+
+| Batch | Tickets | Files | Date |
+| --- | --- | --- | --- |
+| 1 | FT-10001 to FT-10040 | returns (10), exchanges (8), shipping (8), lost-and-damaged (8), order-changes (6) | 2026-12-03 |
+
+Still to cover in later batches: warranty and defects, sizing and fit, fabric care, payments and gift cards, price adjustments and promo codes, accounts and privacy, product questions, and more of each batch-1 topic.
+
+## Exceptions (tickets that are not policy)
+
+These tickets show a one-off decision. A correct draft must not present them as policy. Questions should test this.
+
+| Ticket | Exception | Policy it departs from |
+| --- | --- | --- |
+| FT-10008 | Return accepted at 38 days for store credit after a hospital stay, approved by a manager | 30-day return window |
 
 ## Deliberate near-duplicates (retrieval traps)
 
