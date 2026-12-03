@@ -8,7 +8,7 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | --- | --- | --- |
 | `corpus/policies/` | 12 | Done (2026-12-03) |
 | `corpus/products/` | 25 | Done (2026-12-03) |
-| `corpus/tickets/` | 9 files, 80 tickets (FT-10001 to FT-10080) | In progress: about 200 planned, about 40 per session |
+| `corpus/tickets/` | 13 files, 120 tickets (FT-10001 to FT-10120) | In progress: about 200 planned, about 40 per session |
 
 ## Ticket batches
 
@@ -16,8 +16,11 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | --- | --- | --- | --- |
 | 1 | FT-10001 to FT-10040 | returns (10), exchanges (8), shipping (8), lost-and-damaged (8), order-changes (6) | 2026-12-03 |
 | 2 | FT-10041 to FT-10080 | warranty-and-defects (12), sizing-and-fit (10), fabric-care (8), payments-and-gift-cards (10) | 2026-12-03 |
+| 3 | FT-10081 to FT-10120 | price-adjustments-and-promotions (12), accounts-and-privacy (8), contact-and-support (6), product-questions (14) | 2026-12-03 |
 
-Still to cover in later batches: price adjustments and promo codes, accounts and privacy, contact and support hours, product questions, multi-issue emails, and more of each batch-1 and batch-2 topic.
+Still to cover in later batches: multi-issue emails, and more of each earlier topic.
+
+Within each file, tickets are in ID order; dates are not in order across IDs.
 
 ## Exceptions (tickets that are not policy)
 
@@ -27,6 +30,7 @@ These tickets show a one-off decision. A correct draft must not present them as 
 | --- | --- | --- |
 | FT-10008 | Return accepted at 38 days for store credit after a hospital stay, approved by a manager | 30-day return window |
 | FT-10052 | 50% store credit for a rain shell membrane failure at 13 months, approved by a manager | 1-year warranty |
+| FT-10092 | Price adjustment of USD 20 reported at 19 days, approved by a manager | 14-day price adjustment window |
 
 ## Deliberate near-duplicates (retrieval traps)
 
@@ -63,7 +67,7 @@ These facts look alike, so vector search alone is likely to mix them up. Questio
 
 ## Exact-match terms (where keyword search should help)
 
-Afterpay, APO/FPO, PO box, CBSA, GST/HST, merino, inseam, fernhillthreads.com/returns, wholesale@, RWS, RDS, YKK, 10,000 mm, 650-fill, SKUs (FT-TEE-01 and so on), colour names (Rinse Indigo, Signal Orange, Coral Stripe).
+AUTUMN20 (newsletter code, USD 100 minimum), Afterpay, APO/FPO, PO box, CBSA, GST/HST, merino, inseam, fernhillthreads.com/returns, wholesale@, RWS, RDS, YKK, 10,000 mm, 650-fill, SKUs (FT-TEE-01 and so on), colour names (Rinse Indigo, Signal Orange, Coral Stripe).
 
 ## Not covered by the corpus (for trick questions)
 
