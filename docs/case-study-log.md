@@ -7,6 +7,7 @@ Facts the portfolio's case-study skill needs, recorded as the build produces the
 - **Fictional business:** Fernhill Threads, a DTC apparel brand (US and Canada)
 - **Relation to other work:** sits beside the Order Reconciliation approval flow; it does not replace it as the Roadmap v2 Phase 2 project
 - **Started:** 2026-12-03
+- **Test corpus (Phase 1, done 2026-12-03):** 12 policies, 25 product pages, 200 past tickets in 14 files, all written by hand; 3 tickets are labelled one-off exceptions (FT-10008, FT-10052, FT-10092)
 
 ## Still to collect
 - [ ] Home card category

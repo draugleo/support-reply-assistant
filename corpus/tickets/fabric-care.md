@@ -81,3 +81,43 @@ Resolved tickets about washing, drying and caring for products. Agent replies fo
 **Customer (Rosa):** My Canvas Chore Coat in Tobacco is getting lighter along the pockets and seams. Is that a fault?
 
 **Agent (Marcus):** Hi Rosa. That's expected: Tobacco and Navy canvas fade naturally over time, especially on seams and pocket edges, which gives the coat its worn-in look. It isn't covered as a defect. Washing cold, inside out, and hanging it to dry slows the fading.
+
+## Ticket FT-10179: Henley got longer after drying
+
+- Date: 2026-07-06
+- Topic: Care, waffle knit
+- Resolution: Answered
+
+**Customer (Ines M.):** I hung my Waffle Henley on a hanger to dry and now it's longer than before. What happened?
+
+**Agent (Elena):** Hi Ines. Waffle knit can stretch slightly in length when it's hung up wet. Next time, dry it flat or tumble dry on low. Washing and drying it flat should help it settle back towards its original length.
+
+## Ticket FT-10180: White tee has a yellow tint
+
+- Date: 2026-08-15
+- Topic: Care, white cotton
+- Resolution: Answered
+
+**Customer (Mabel):** My white Everyday Organic Tee looks slightly yellow after a few washes. I dry everything on high.
+
+**Agent (Priya):** Hi Mabel. The White colour can show a slight yellow tint when it's dried on high heat. Tumble dry it on low or hang it to dry, and wash it cold with similar colours.
+
+## Ticket FT-10181: Cardigan shoulders have stretched
+
+- Date: 2026-09-29
+- Topic: Care, merino drying
+- Resolution: Answered; not covered
+
+**Customer (Ruth):** I hung my Women's Merino Cardigan up to dry and now there are bumps on the shoulders and it looks stretched.
+
+**Agent (Dana):** Hi Ruth, sorry about that. Merino knits stretch at the shoulders if they're hung up wet, which is why the care label says to dry the cardigan flat. Damage from drying against the care label isn't covered by the warranty. Washing it again and drying it flat, reshaped by hand, usually helps.
+
+## Ticket FT-10182: Keeping chinos from fading
+
+- Date: 2026-11-19
+- Topic: Care, colour
+- Resolution: Answered
+
+**Customer (Tobias):** How should I wash my Olive Organic Chinos so they keep their colour?
+
+**Agent (Marcus):** Hi Tobias. Machine wash them cold. You can tumble dry on low, but hanging them to dry keeps the colour longer. Iron on medium heat if needed.

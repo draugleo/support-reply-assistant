@@ -24,4 +24,4 @@ Portfolio project for a fictional business: **Fernhill Threads**, a direct-to-co
 
 ## Status
 
-Phase 1 of 7: writing the test data.
+Phase 1 of 7 (test data) is done: 12 policies, 25 product pages and 200 past tickets. Next is Phase 2, the known-answer set.

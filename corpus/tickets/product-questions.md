@@ -141,3 +141,43 @@ Resolved tickets with questions about specific products before or after buying. 
 **Customer (Dmitri):** I swim in a chlorinated pool three times a week. Will the Coral Stripe swim shorts fade?
 
 **Agent (Priya):** Hi Dmitri. Chlorine and sunscreen can fade colours over time, and this isn't covered as a defect. Rinsing the shorts in cold fresh water after each swim, then washing cold and hanging them to dry out of direct sun, helps them keep their colour longer.
+
+## Ticket FT-10191: Do the sweatshirt and jogger match?
+
+- Date: 2026-07-02
+- Topic: Product, Loopback Crew Sweatshirt and Fleece Jogger
+- Resolution: Answered
+
+**Customer (Delphine):** I want a matching set. Are the Loopback Crew Sweatshirt and the Fleece Jogger the same fabric and colours?
+
+**Agent (Priya):** Hi Delphine. Yes: both are made from the same 380 gsm organic cotton loopback fleece, and both come in Heather Grey, Navy, Ecru and Faded Black, so they match.
+
+## Ticket FT-10192: Is the parka hood trim real fur?
+
+- Date: 2026-09-05
+- Topic: Product, Insulated Parka, materials
+- Resolution: Answered
+
+**Customer (Saoirse):** I don't wear animal fur. Is the trim on the parka hood real? And where does the down come from?
+
+**Agent (Elena):** Hi Saoirse. The hood trim is synthetic faux fur, and it's removable. The parka is filled with 650-fill-power down certified to the Responsible Down Standard (RDS).
+
+## Ticket FT-10193: How stretchy is the waist on the linen trousers?
+
+- Date: 2026-10-13
+- Topic: Product, Women's Linen Wide-Leg Trousers, fit
+- Resolution: Customer ordered size 8
+
+**Customer (Imogen):** My waist measurement is between an 8 and a 10 on your chart. Do the linen trousers have any give?
+
+**Agent (Marcus):** Hi Imogen. The trousers have a flat front and an elastic back waistband, which adds about 1 in (2.5 cm) of give. Choose your size by waist measurement on the women's bottoms chart, and bear in mind that the elastic back gives about an inch of room. Linen can also shrink up to 3% in the first wash, mostly in length.
+
+## Ticket FT-10194: Can I wear the swim shorts as everyday shorts?
+
+- Date: 2026-11-09
+- Topic: Product, Swim Short, use
+- Resolution: Answered
+
+**Customer (Teo):** Do the Swim Shorts have pockets? I'd like to wear them around town too.
+
+**Agent (Dana):** Hi Teo. Yes: they're designed to work in the water and as a summer short. They have a back zip pocket and two side pockets, plus drainage eyelets, a mesh liner and an elastic waist with a drawcord.

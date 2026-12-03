@@ -121,3 +121,45 @@ Resolved tickets about price drops, promo codes, the welcome offer and sale even
 **Customer (Annika):** I bought the Women's Merino Cardigan for USD 138 on October 30. It dropped to USD 118 on November 8, but I was travelling and only saw it now. Is it too late?
 
 **Agent (Elena):** Hi Annika, thanks for your patience. Our price adjustment window is 14 days from the order date, and your order was 19 days ago, so it's outside the policy. As the price dropped within the window and you've been travelling, my manager approved a one-time adjustment, and I've refunded the USD 20 difference. This is an exception and doesn't change the 14-day window.
+
+## Ticket FT-10187: Price adjustment on a Final Sale shirt
+
+- Date: 2026-06-12
+- Topic: Price adjustment, Final Sale
+- Resolution: Request declined
+
+**Customer (Eliza):** I bought the Linen Camp Shirt last week and it's now even cheaper. Can I get the difference?
+
+**Agent (Marcus):** Hi Eliza. Price adjustments don't apply to Final Sale items, and the Linen Camp Shirt is Final Sale, so I'm unable to refund the difference.
+
+## Ticket FT-10188: Full-price order five days before the sale
+
+- Date: 2026-11-24
+- Topic: Price adjustment, sale event
+- Resolution: Request declined
+
+**Customer (Conrad):** I bought the Insulated Parka at full price on November 19, and now it's in your sale. That's within 14 days. Can I get a price adjustment?
+
+**Agent (Dana):** Hi Conrad, I understand the frustration. Sale prices apply only to orders placed during the sale event, and we don't extend them to orders placed before or after it, so a price adjustment doesn't apply to sale-event prices. I'm sorry I can't refund the difference. If the parka is unworn with the tags on, you're within the 30-day return window.
+
+## Ticket FT-10189: Using the welcome code in the sale
+
+- Date: 2026-11-23
+- Topic: Welcome offer, sale prices
+- Resolution: Answered
+
+**Customer (Mina):** I just signed up for your emails. Can I use the 15% welcome code on top of the sale prices?
+
+**Agent (Priya):** Hi Mina. The welcome offer is 15% off your first full-price order, so it doesn't apply to sale prices. Your code expires 30 days after sign-up, so you can still use it on a full-price order after the sale.
+
+## Ticket FT-10190: How do I ask for a price adjustment?
+
+- Date: 2026-10-09
+- Topic: Price adjustment, how to request
+- Resolution: Price adjustment of USD 14 refunded
+
+**Customer (Pauline):** The jogger I bought is cheaper now. How do I claim the difference?
+
+**Agent (Elena):** Hi Pauline. Please reply with your order number and the name of the item. If you paid full price and the price dropped within 14 days of your order date, we'll refund the difference once for that item.
+
+**Follow-up (Elena):** Thanks. Your Fleece Jogger order was 6 days before the price dropped from USD 68 to USD 54, so I've refunded the USD 14 difference to your original payment method.

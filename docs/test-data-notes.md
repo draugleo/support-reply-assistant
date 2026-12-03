@@ -8,7 +8,7 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | --- | --- | --- |
 | `corpus/policies/` | 12 | Done (2026-12-03) |
 | `corpus/products/` | 25 | Done (2026-12-03) |
-| `corpus/tickets/` | 14 files, 160 tickets (FT-10001 to FT-10160) | In progress: about 200 planned, about 40 per session |
+| `corpus/tickets/` | 14 files, 200 tickets (FT-10001 to FT-10200) | Done (2026-12-03) |
 
 ## Ticket batches
 
@@ -18,10 +18,9 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | 2 | FT-10041 to FT-10080 | warranty-and-defects (12), sizing-and-fit (10), fabric-care (8), payments-and-gift-cards (10) | 2026-12-03 |
 | 3 | FT-10081 to FT-10120 | price-adjustments-and-promotions (12), accounts-and-privacy (8), contact-and-support (6), product-questions (14) | 2026-12-03 |
 | 4 | FT-10121 to FT-10160 | multi-issue-emails (14, new); added to returns (8), exchanges (6), shipping (6), lost-and-damaged (6) | 2026-12-03 |
+| 5 | FT-10161 to FT-10200 | added to order-changes (6), warranty-and-defects (6), sizing-and-fit (6), fabric-care (4), payments-and-gift-cards (4), price-adjustments-and-promotions (4), product-questions (4), multi-issue-emails (6) | 2026-12-03 |
 
-Still to cover in later batches: more of each earlier topic, and more multi-issue emails.
-
-Multi-issue tickets (FT-10121 to FT-10134) each need chunks from two or more documents, so they are the main test of Recall@5 for questions with more than one right chunk.
+Multi-issue tickets (FT-10121 to FT-10134 and FT-10195 to FT-10200) each need chunks from two or more documents, so they are the main test of Recall@5 for questions with more than one right chunk.
 
 Within each file, tickets are in ID order; dates are not in order across IDs.
 
@@ -54,6 +53,8 @@ These facts look alike, so vector search alone is likely to mix them up. Questio
 | Free shipping | US: USD 75 or more after discounts | Canada: CAD 120 or more |
 | Late package | Trace: more than 5 business days past the estimate | Lost package: report within 14 days of the estimate |
 | Missing item | Split shipment: second package, own tracking number | Lost package: claim and reship |
+| Price drop in a sale | Sale prices are not extended to orders placed before the sale (FT-10188) | Price adjustment within 14 days of a full-price order (FT-10081, FT-10190) |
+| Wet rain shell | Outer fabric soaked, dry inside: worn finish, not a defect (FT-10171) | Water reaching the inside: membrane failure, covered (FT-10045) |
 
 ## Product-level traps
 

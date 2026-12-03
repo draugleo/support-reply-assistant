@@ -101,3 +101,63 @@ Resolved tickets about choosing sizes and lengths. Agent replies follow the Sizi
 **Customer (Jonah):** Do your cotton tees shrink? Should I size up?
 
 **Agent (Dana):** Hi Jonah. Our cotton pieces are pre-washed and shrink less than 3% if washed cold and dried flat or on low heat, so there's no need to size up. Hot washes and high-heat drying can shrink them more.
+
+## Ticket FT-10173: Chore coat over just a tee
+
+- Date: 2026-06-14
+- Topic: Sizing, outerwear
+- Resolution: Customer ordered S
+
+**Customer (Bjorn):** I'm an M in most things. I'll mostly wear the Canvas Chore Coat over a tee in spring. Which size?
+
+**Agent (Marcus):** Hi Bjorn. The chore coat is a relaxed, boxy fit designed to go over a sweater or hoodie. To wear it over a tee only, take one size down, so an S.
+
+## Ticket FT-10174: Rib tank between sizes
+
+- Date: 2026-07-11
+- Topic: Sizing, women's items
+- Resolution: Customer ordered M
+
+**Customer (Hana):** I'm between an S and an M. Should I size down in the Women's Rib Tank, like your other tops?
+
+**Agent (Dana):** Hi Hana. The Rib Tank is cut in women's sizing, so don't size down; sizing down applies only to our unisex items. It's a slim, stretchy fit, so if you're between sizes and want less compression, take the larger size, an M.
+
+## Ticket FT-10175: Boxer brief size for a 34 inch waist
+
+- Date: 2026-08-09
+- Topic: Sizing, underwear
+- Resolution: Customer ordered L
+
+**Customer (Dev):** My waist is 34 in. Which size Boxer Brief 3-Pack?
+
+**Agent (Priya):** Hi Dev. Size L fits waists of 34 to 36 in, so an L. Please check the size before opening the pack: for hygiene reasons, underwear can be returned or exchanged only if it's unopened in the original sealed bag.
+
+## Ticket FT-10176: Sizing in the Final Sale linen shirt
+
+- Date: 2026-08-22
+- Topic: Sizing, Final Sale
+- Resolution: Customer ordered M
+
+**Customer (Luca):** I'm usually an L. How does the Linen Camp Shirt fit? I'd like it a bit closer than baggy.
+
+**Agent (Elena):** Hi Luca. The Linen Camp Shirt is a relaxed, boxy fit meant to be worn untucked; for a closer fit, take one size down, so an M. As it's Final Sale, it can't be returned or exchanged for fit, so please check the size chart before ordering.
+
+## Ticket FT-10177: Legging size for a 27 inch waist
+
+- Date: 2026-10-03
+- Topic: Sizing, women's bottoms
+- Resolution: Customer ordered S
+
+**Customer (Freja):** My waist is 27 in. Which size Women's Everyday Legging?
+
+**Agent (Marcus):** Hi Freja. Size S fits waists of 26 to 27 in, so an S. The leggings are cut in women's sizing, so there's no need to size down.
+
+## Ticket FT-10178: Longer sleeves on the oxford shirt?
+
+- Date: 2026-11-02
+- Topic: Sizing, sleeve length
+- Resolution: Answered
+
+**Customer (Ambrose):** I have long arms. Does the Oxford Button-Down come in a long sleeve length?
+
+**Agent (Dana):** Hi Ambrose. The sleeve on a size M is 34.5 in (88 cm) from the centre back of the neck. We don't offer different sleeve lengths or tailoring, I'm afraid.

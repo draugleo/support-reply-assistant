@@ -125,3 +125,67 @@ Resolved tickets about manufacturing defects and the 1-year warranty. Agent repl
 **Customer (Pablo):** My Recycled Rain Shell has started leaking through to the inside. It's 13 months old. I've bought from you for years. Anything you can do?
 
 **Agent (Elena):** Hi Pablo, thank you for being a loyal customer. Our warranty runs for 1 year from delivery, so at 13 months the jacket is outside it. I asked my manager, and as a one-time goodwill gesture we've issued store credit for 50% of the price you paid. This is an exception and doesn't extend the warranty period.
+
+## Ticket FT-10167: Button came off my oxford shirt
+
+- Date: 2026-06-29
+- Topic: Warranty, buttons
+- Resolution: Customer used the spare button
+
+**Customer (Arthur):** A button fell off my Oxford Button-Down after two months. Is that covered?
+
+**Agent (Elena):** Hi Arthur. Yes, buttons that fail are covered by our 1-year warranty. There's a spare button sewn inside the front placket, if you'd like to sew it on yourself. If you'd prefer a replacement shirt, send us two photos, one of the whole shirt and one close-up, with your order number.
+
+## Ticket FT-10168: Hole in the heel of my hiking socks
+
+- Date: 2026-07-31
+- Topic: Warranty, socks, normal wear
+- Resolution: Not covered
+
+**Customer (Ewan):** After six months of hiking, one of my Merino Hiking Socks has a hole in the heel. Can I get a replacement?
+
+**Agent (Marcus):** Hi Ewan, thanks for asking. Our warranty covers holes from manufacturing defects, but normal wear at the heel isn't covered, and a heel hole after six months of hiking is wear rather than a defect. I'm sorry I can't replace them.
+
+## Ticket FT-10169: Flaw in the fabric I've only just noticed
+
+- Date: 2026-08-27
+- Topic: Warranty, fabric flaw, outside return window
+- Resolution: Defect confirmed; replacement sent
+
+**Customer (Lucia):** My Canvas Chore Coat has a line of loose weave on the back. It must have been there when it arrived, but I only noticed it now, 40 days later. Is it too late?
+
+**Agent (Priya):** Hi Lucia. It isn't too late: the return window has passed, but fabric flaws present when the item arrived are covered by our 1-year warranty. Please send two photos, one of the whole coat and one close-up of the flaw, with your order number.
+
+**Follow-up (Priya):** Thanks for the photos; that's a misweave. A replacement coat is on its way. Our product team would like to inspect the original, so we've emailed a prepaid label to send it back.
+
+## Ticket FT-10170: Hoodie zip stopped working after nine months
+
+- Date: 2026-09-28
+- Topic: Warranty, zip failure
+- Resolution: Defect confirmed; replacement sent
+
+**Customer (Malik):** The zip on my Zip Hoodie keeps splitting open below the slider. I've had it nine months.
+
+**Agent (Dana):** Hi Malik, sorry about that. Zips that fail are covered by our 1-year warranty, and the hoodie's YKK zip is included. Please send two photos, one of the whole hoodie and one close-up of the zip, with your order number.
+
+**Follow-up (Dana):** Thanks for the photos. A replacement hoodie in the same size and colour is on its way.
+
+## Ticket FT-10171: Rain shell looks soaked but I stay dry
+
+- Date: 2026-10-20
+- Topic: Warranty, water-repellent finish
+- Resolution: Not a defect; care advice given
+
+**Customer (Ottilie):** After four months, the outside of my Recycled Rain Shell goes dark and soaked in the rain, though I stay dry inside. Is the jacket faulty?
+
+**Agent (Marcus):** Hi Ottilie. As you're staying dry inside, the membrane is working. The outer fabric soaking through means the water-repellent finish has worn off, which is normal and isn't a defect. Wash it cold on a gentle cycle with a technical-fabric wash, then tumble dry low for 20 minutes to restore the finish, and don't use fabric softener.
+
+## Ticket FT-10172: Leggings lost their stretch after the dryer
+
+- Date: 2026-11-17
+- Topic: Warranty, care damage, elastane
+- Resolution: Not covered
+
+**Customer (Rhea):** My Everyday Leggings have gone baggy at the knees. I dry them in the dryer on high. Is this a defect?
+
+**Agent (Priya):** Hi Rhea, I'm sorry. Tumble drying on high heat damages the elastane that gives the leggings their stretch, and that damage isn't covered by the warranty. For your next pair, wash cold and hang dry.

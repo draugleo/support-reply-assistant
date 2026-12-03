@@ -101,3 +101,43 @@ Resolved tickets about charges, payment methods, Afterpay and gift cards. Agent 
 **Customer (Luc):** Will I be charged in US dollars? And do I pay GST on top at checkout?
 
 **Agent (Dana):** Hi Luc. Canadian orders are charged in Canadian dollars. GST/HST and PST are included in the duties and taxes calculated at checkout and prepaid, so you won't pay anything extra on delivery.
+
+## Ticket FT-10183: When is my next Afterpay payment?
+
+- Date: 2026-06-25
+- Topic: Payments, Afterpay schedule
+- Resolution: Redirected to Afterpay
+
+**Customer (Selena):** I paid with Afterpay. When is my next payment taken, and is there a fee if I'm late?
+
+**Agent (Priya):** Hi Selena. Afterpay splits your order into 4 interest-free payments every 2 weeks. Questions about payment dates and fees are handled by Afterpay directly, so please check your Afterpay account or contact them.
+
+## Ticket FT-10184: A USD 500 gift card?
+
+- Date: 2026-07-27
+- Topic: Gift cards, amounts
+- Resolution: Answered; customer bought two cards
+
+**Customer (Nathaniel):** I want to give my son a USD 500 gift card for graduation, but the maximum is USD 300. Is there another way?
+
+**Agent (Dana):** Hi Nathaniel. Digital gift cards are available from USD 25 to USD 300. You could buy two gift cards, for example USD 300 and USD 200: more than one gift card can be used on an order, and they don't expire.
+
+## Ticket FT-10185: Sending a gift card on a birthday
+
+- Date: 2026-09-04
+- Topic: Gift cards, delivery date
+- Resolution: Answered
+
+**Customer (Tilly):** Can I buy a gift card now but have it arrive on my friend's birthday next month?
+
+**Agent (Marcus):** Hi Tilly. Yes: digital gift cards are emailed on the date you choose at checkout, so you can buy it now and set the delivery date to her birthday.
+
+## Ticket FT-10186: Why was the tax different on two orders?
+
+- Date: 2026-10-26
+- Topic: Payments, US sales tax
+- Resolution: Answered
+
+**Customer (Russell):** I paid different sales tax on two orders a week apart. Did something change?
+
+**Agent (Elena):** Hi Russell. US sales tax is calculated at checkout based on the shipping address. Your first order went to your home in Oregon and the second to an address in Washington, so the tax was different.
