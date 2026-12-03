@@ -32,6 +32,21 @@ Retrieval metrics cover the 50 answerable questions (direct + paraphrase); trick
 - **MRR**: the mean of 1 / rank of the first gold or also-relevant chunk (0 if none is in the top 5).
 - **Answer quality** (Claude as judge, spot-checked by hand): Correct (covers `expected_answer`), Faithful (every statement is backed by a cited chunk and nothing in `must_not` appears), and Right refusal (trick questions get a handoff, answerable ones do not).
 
+## Running the eval
+
+`python eval/eval.py` scores four retrieval set-ups on the tuning set with the same code the service uses (`src/retrieve.py`):
+
+| Run | Set-up |
+| --- | --- |
+| A | Vector search only (Voyage `voyage-4`, pgvector cosine), top 5 |
+| B | Hybrid: vector top 30 + keyword top 30 (Postgres full-text, any-word query), fused with RRF (k = 60), top 5 |
+| C | Hybrid top 30, reranked to 5 by Voyage `rerank-3` |
+| D | Hybrid top 30, reranked to 5 by `bge-reranker-v2-m3`, run locally on CPU |
+
+It also reports **Pool@30**: the share of questions where every gold group is somewhere in the 30 fused candidates, which is the most a reranker can reach. Voyage embeddings and rerank scores are cached in `eval/cache/` (git-ignored), so a re-run costs no API calls; per-question detail goes to `eval/runs/` (git-ignored) and the summary table to `eval/results/`. The held-out split is refused unless `--split holdout --confirm-holdout` is given, which is for Phase 7 only.
+
+Recall@5 counts past tickets that restate a policy, so it saturates quickly; Full recall@5 is the stricter figure and the one that separates the runs.
+
 ## Checking the file
 
 `python eval/check_questions.py` checks the columns, the counts per type and split, and that every chunk ID exists. Run it after any change to the corpus or the chunker, because renaming a heading changes its chunk ID.

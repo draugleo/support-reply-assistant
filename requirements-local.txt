@@ -1,0 +1,7 @@
+# Optional: the local bge-reranker-v2-m3 used in eval run D (about 2.3 GB model download).
+# CPU-only torch keeps the install small:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-local.txt
+-r requirements.txt
+torch>=2.9
+sentence-transformers>=5.0

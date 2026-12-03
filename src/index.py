@@ -16,50 +16,21 @@ import argparse
 import hashlib
 import os
 import sys
-import time
 from pathlib import Path
 
-import requests
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from chunker import Chunk, build_chunks  # noqa: E402
+from voyage import EMBED_DIM, EMBED_MODEL, api_key, embed  # noqa: E402
 
 SCHEMA = ROOT / "src" / "schema.sql"
-EMBED_MODEL = "voyage-4"
-EMBED_DIM = 1024  # must match vector(1024) in schema.sql
-VOYAGE_URL = "https://api.voyageai.com/v1/embeddings"
 BATCH_SIZE = 16  # ~2-3K tokens per call; one call must fit the free tier's tokens/minute
-MAX_RETRIES = 8
-RATE_LIMIT_WAIT = 65  # the free tier limits tokens per minute, so wait out the minute
 
 
 def embed_hash(text: str) -> str:
     return hashlib.sha256(f"{EMBED_MODEL}|{EMBED_DIM}|{text}".encode()).hexdigest()
-
-
-def embed(texts: list[str], api_key: str, input_type: str = "document") -> list[list[float]]:
-    """Embed one batch, retrying on rate limits and server errors."""
-    body = {"input": texts, "model": EMBED_MODEL, "input_type": input_type,
-            "output_dimension": EMBED_DIM}
-    headers = {"Authorization": f"Bearer {api_key}"}
-    for attempt in range(MAX_RETRIES):
-        r = requests.post(VOYAGE_URL, json=body, headers=headers, timeout=60)
-        if r.status_code == 429 or r.status_code >= 500:
-            default = RATE_LIMIT_WAIT if r.status_code == 429 else min(60, 5 * 2 ** attempt)
-            wait = float(r.headers.get("Retry-After") or default)
-            print(f"  Voyage {r.status_code} ({r.text[:120].strip()}); waiting {wait:.0f}s")
-            time.sleep(wait)
-            continue
-        if r.status_code != 200:
-            raise SystemExit(f"Voyage error {r.status_code}: {r.text[:300]}")
-        data = sorted(r.json()["data"], key=lambda d: d["index"])
-        vectors = [d["embedding"] for d in data]
-        if len(vectors) != len(texts) or any(len(v) != EMBED_DIM for v in vectors):
-            raise SystemExit("Voyage returned the wrong number or size of vectors")
-        return vectors
-    raise SystemExit("Voyage still rate-limited after retries")
 
 
 def to_pgvector(v: list[float]) -> str:
@@ -78,9 +49,7 @@ def connect():
 
 
 def run_index(chunks: list[Chunk]) -> None:
-    api_key = os.environ.get("VOYAGE_API_KEY")
-    if not api_key:
-        raise SystemExit("Set VOYAGE_API_KEY in .env")
+    api_key()  # fail early if the key is missing
     with connect() as conn:
         conn.execute(SCHEMA.read_text(encoding="utf-8"))
         existing = dict(conn.execute("select id, embed_hash from chunks").fetchall())
@@ -103,7 +72,7 @@ def run_index(chunks: list[Chunk]) -> None:
         """
         for start in range(0, len(todo), BATCH_SIZE):
             batch = todo[start:start + BATCH_SIZE]
-            vectors = embed([c.text for c in batch], api_key)
+            vectors = embed([c.text for c in batch])
             with conn.cursor() as cur:
                 cur.executemany(upsert, [
                     (c.id, c.doc_type, c.source, c.title, c.heading, c.text, c.words,

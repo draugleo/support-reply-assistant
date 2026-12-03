@@ -34,10 +34,13 @@ cp .env.example .env                                     # then fill in VOYAGE_A
 .venv/Scripts/python src/index.py --dry-run              # chunk and count, no keys needed
 .venv/Scripts/python src/index.py                        # create the table, embed, upsert
 .venv/Scripts/python src/index.py --check                # confirm the database matches the corpus
+.venv/Scripts/python eval/eval.py                        # retrieval runs A-D on the tuning set
 ```
+
+Run D (the local bge reranker) needs the optional packages in `requirements-local.txt` (CPU torch, sentence-transformers, a 2.3 GB model download). Without them, use `eval/eval.py --runs A,B,C`.
 
 `src/index.py` embeds each chunk with `voyage-4` (1024 dimensions) and stores it in the `chunks` table (`src/schema.sql`), with an HNSW vector index and a generated full-text column. It can be run again at any time: chunks whose text has not changed are not re-embedded, and rows for deleted chunks are removed.
 
 ## Status
 
-Phases 1 to 3 of 7 are done: the test data (12 policies, 25 product pages, 200 past tickets), the known-answer set (60 labelled questions over 399 chunks), and the index (all 399 chunks embedded with Voyage `voyage-4` in Supabase Postgres). Next is Phase 4, retrieval and the eval harness.
+Phases 1 to 4 of 7 are done: the test data (12 policies, 25 product pages, 200 past tickets), the known-answer set (60 labelled questions over 399 chunks), the index (all 399 chunks embedded with Voyage `voyage-4` in Supabase Postgres), and retrieval with the eval harness (runs A to D on the tuning set; Voyage `rerank-3` scored best). Next is Phase 5, drafting.

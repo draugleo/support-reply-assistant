@@ -20,3 +20,6 @@ eval/runs/*.jsonl
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Eval caches (Voyage embeddings and rerank scores)
+eval/cache/
