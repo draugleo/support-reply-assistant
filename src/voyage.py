@@ -1,10 +1,3 @@
-"""Voyage AI calls shared by indexing and retrieval: embeddings and reranking.
-
-Without a payment method on file, Voyage allows 3 requests a minute and a small
-token budget per minute, so every call retries on 429 after waiting out the
-minute, and on server errors with backoff.
-"""
-
 from __future__ import annotations
 
 import os
@@ -13,12 +6,12 @@ import time
 import requests
 
 EMBED_MODEL = "voyage-4"
-EMBED_DIM = 1024  # must match vector(1024) in schema.sql
+EMBED_DIM = 1024
 RERANK_MODEL = "rerank-3"
 EMBED_URL = "https://api.voyageai.com/v1/embeddings"
 RERANK_URL = "https://api.voyageai.com/v1/rerank"
 MAX_RETRIES = 8
-RATE_LIMIT_WAIT = 65  # the free tier limits requests and tokens per minute
+RATE_LIMIT_WAIT = 65
 
 
 def api_key() -> str:
@@ -29,7 +22,6 @@ def api_key() -> str:
 
 
 def post(url: str, body: dict) -> dict:
-    """POST to Voyage, retrying on rate limits and server errors."""
     headers = {"Authorization": f"Bearer {api_key()}"}
     for attempt in range(MAX_RETRIES):
         r = requests.post(url, json=body, headers=headers, timeout=60)
@@ -46,7 +38,6 @@ def post(url: str, body: dict) -> dict:
 
 
 def embed(texts: list[str], input_type: str = "document") -> list[list[float]]:
-    """Embed one batch. input_type is 'document' for chunks, 'query' for questions."""
     data = post(EMBED_URL, {"input": texts, "model": EMBED_MODEL, "input_type": input_type,
                             "output_dimension": EMBED_DIM})["data"]
     vectors = [d["embedding"] for d in sorted(data, key=lambda d: d["index"])]
@@ -56,7 +47,6 @@ def embed(texts: list[str], input_type: str = "document") -> list[list[float]]:
 
 
 def rerank(query: str, documents: list[str]) -> list[float]:
-    """Relevance score for each document, in the order given."""
     data = post(RERANK_URL, {"query": query, "documents": documents,
                              "model": RERANK_MODEL})["data"]
     scores = [0.0] * len(documents)

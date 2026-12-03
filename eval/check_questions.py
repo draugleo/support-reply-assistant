@@ -1,13 +1,3 @@
-"""Validate eval/questions.csv against the chunker, and assign the split.
-
-  python eval/check_questions.py                 # validate only
-  python eval/check_questions.py --assign-split  # fill empty split cells, then validate
-
-The split is stratified by question type and drawn with a fixed seed, so the
-held-out questions are not hand-picked. Run --assign-split once; after that the
-split column is fixed and must not be changed.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -24,12 +14,11 @@ QUESTIONS = ROOT / "eval" / "questions.csv"
 COLUMNS = ["id", "type", "split", "question", "gold_chunks", "also_relevant",
            "trap_chunks", "expected_answer", "must_not", "trap"]
 TYPE_COUNTS = {"direct": 40, "paraphrase": 10, "trick": 10}
-HOLDOUT_COUNTS = {"direct": 13, "paraphrase": 3, "trick": 4}  # 20 of 60
+HOLDOUT_COUNTS = {"direct": 13, "paraphrase": 3, "trick": 4}
 SEED = 20261203
 
 
 def gold_groups(cell: str) -> list[list[str]]:
-    """'a|b;c' -> [['a', 'b'], ['c']]: every group is needed, any id in a group counts."""
     return [g.split("|") for g in cell.split(";")] if cell else []
 
 

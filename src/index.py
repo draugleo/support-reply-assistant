@@ -1,15 +1,3 @@
-"""Embed the corpus chunks with Voyage and load them into Postgres (pgvector).
-
-  python src/index.py --dry-run   # chunk and count; needs no keys or database
-  python src/index.py             # create the schema, embed new or changed chunks, upsert, prune
-  python src/index.py --check     # report what is in the database
-
-Re-runnable: each row stores a hash of (model, dimension, text). A chunk whose
-hash is unchanged is not sent to Voyage again; rows whose chunk no longer
-exists in the corpus are deleted. Reads VOYAGE_API_KEY and DATABASE_URL from
-.env (see .env.example).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -26,7 +14,7 @@ from chunker import Chunk, build_chunks  # noqa: E402
 from voyage import EMBED_DIM, EMBED_MODEL, api_key, embed  # noqa: E402
 
 SCHEMA = ROOT / "src" / "schema.sql"
-BATCH_SIZE = 16  # ~2-3K tokens per call; one call must fit the free tier's tokens/minute
+BATCH_SIZE = 16
 
 
 def embed_hash(text: str) -> str:
@@ -43,13 +31,11 @@ def connect():
     url = os.environ.get("DATABASE_URL", "")
     if not url or "user:password@host" in url:
         raise SystemExit("Set DATABASE_URL in .env (Supabase: Project Settings > Database)")
-    # prepare_threshold=None: Supabase's transaction pooler (port 6543) does not
-    # support prepared statements.
     return psycopg.connect(url, prepare_threshold=None, connect_timeout=30)
 
 
 def run_index(chunks: list[Chunk]) -> None:
-    api_key()  # fail early if the key is missing
+    api_key()
     with connect() as conn:
         conn.execute(SCHEMA.read_text(encoding="utf-8"))
         existing = dict(conn.execute("select id, embed_hash from chunks").fetchall())
@@ -79,10 +65,9 @@ def run_index(chunks: list[Chunk]) -> None:
                      EMBED_MODEL, embed_hash(c.text), to_pgvector(v))
                     for c, v in zip(batch, vectors)
                 ])
-            conn.commit()  # keep finished batches if a later one fails
+            conn.commit()
             print(f"  embedded {start + len(batch)}/{len(todo)}")
 
-        # Metadata-only changes (same text, new heading or source) skip embedding.
         with conn.cursor() as cur:
             cur.executemany(
                 "update chunks set doc_type=%s, source=%s, title=%s, heading=%s, words=%s"

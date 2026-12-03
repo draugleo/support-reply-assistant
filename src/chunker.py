@@ -1,24 +1,3 @@
-"""Split the corpus into chunks with stable, readable IDs.
-
-Rules (fixed in Phase 2; the known-answer set is labelled with these IDs):
-
-- Policies (`corpus/policies/`): one chunk per `## ` section. Text before the
-  first section is kept as an `intro` chunk if it says something other than
-  the "Last updated" line.
-- Product pages (`corpus/products/`): one chunk per `## ` section.
-- Tickets (`corpus/tickets/`): one chunk per ticket (`## Ticket FT-xxxxx: ...`).
-  The file's intro paragraph describes the file, not a ticket, and is dropped.
-- Every chunk's text starts with its document title and section heading, so a
-  chunk read on its own still says which policy or product it is about.
-
-Chunk IDs:
-  pol:<file-slug>:<heading-slug>   e.g. pol:returns-and-refunds:return-window
-  prd:<file-slug>:<heading-slug>   e.g. prd:straight-jean:fit-and-sizing
-  tkt:<ticket-id>                  e.g. tkt:FT-10008
-
-Run `python src/chunker.py` to write `data/chunks.jsonl` and print a summary.
-"""
-
 from __future__ import annotations
 
 import json
@@ -38,11 +17,11 @@ TICKET_RE = re.compile(r"^Ticket (FT-\d{5}):\s*(.+)$")
 @dataclass
 class Chunk:
     id: str
-    doc_type: str  # policy | product | ticket
-    source: str  # path relative to the repo root
-    title: str  # document title (H1)
-    heading: str  # section heading or ticket title
-    text: str  # what gets embedded and shown to the drafter
+    doc_type: str
+    source: str
+    title: str
+    heading: str
+    text: str
     words: int
 
 
@@ -51,7 +30,6 @@ def slugify(text: str) -> str:
 
 
 def split_sections(markdown: str) -> tuple[str, str, list[tuple[str, str]]]:
-    """Return (title, preamble, [(heading, body), ...]) for one file."""
     title, preamble_lines, sections = "", [], []
     current: tuple[str, list[str]] | None = None
     for line in markdown.splitlines():

@@ -1,26 +1,3 @@
-"""Score retrieval runs A-D on the known-answer set.
-
-  python eval/eval.py                  # tuning set, runs A-D
-  python eval/eval.py --runs A,B,C     # skip the local bge reranker
-  python eval/eval.py --split holdout --confirm-holdout   # Phase 7 only, once
-
-Runs (all use src/retrieve.py, the same code /answer uses):
-  A  vector search only, top 5
-  B  hybrid: vector + keyword, fused with RRF, top 5
-  C  hybrid top 30, reranked by Voyage rerank-3 to 5
-  D  hybrid top 30, reranked locally by bge-reranker-v2-m3 to 5
-
-Metrics (over answerable questions; trick questions have no gold chunks):
-  Recall@5       a gold or also-relevant chunk is in the top 5
-  Full recall@5  every gold group has a chunk in the top 5
-  MRR            1 / rank of the first gold or also-relevant chunk (0 if not in top 5)
-  Pool@30        every gold group is in the 30 candidates (the ceiling for C and D)
-
-Voyage embeddings and rerank scores are cached in eval/cache/ (git-ignored), keyed
-by model and input, so re-running costs no API calls. Per-question results go to
-eval/runs/ (git-ignored) and a summary to eval/results/.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -53,7 +30,6 @@ RUN_NAMES = {
 
 
 class Cache:
-    """A JSON file of key -> value, saved after every new entry."""
 
     def __init__(self, name: str):
         self.path = CACHE / f"{name}.json"
