@@ -23,6 +23,21 @@ Portfolio project for a fictional business: **Fernhill Threads**, a direct-to-co
 | `src/` | Python service: indexing, retrieval, reranking, drafting |
 | `docs/` | Test-data notes and the case-study log |
 
+## Setup and indexing
+
+Needs Python 3.12+, a Voyage AI API key and a Postgres database with the pgvector extension (a free Supabase project works).
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt   # macOS/Linux: .venv/bin/python
+cp .env.example .env                                     # then fill in VOYAGE_API_KEY and DATABASE_URL (Supabase: transaction pooler, port 6543)
+.venv/Scripts/python src/index.py --dry-run              # chunk and count, no keys needed
+.venv/Scripts/python src/index.py                        # create the table, embed, upsert
+.venv/Scripts/python src/index.py --check                # confirm the database matches the corpus
+```
+
+`src/index.py` embeds each chunk with `voyage-4` (1024 dimensions) and stores it in the `chunks` table (`src/schema.sql`), with an HNSW vector index and a generated full-text column. It can be run again at any time: chunks whose text has not changed are not re-embedded, and rows for deleted chunks are removed.
+
 ## Status
 
-Phases 1 and 2 of 7 are done: the test data (12 policies, 25 product pages, 200 past tickets) and the known-answer set (60 labelled questions over 399 chunks). Next is Phase 3, indexing.
+Phases 1 to 3 of 7 are done: the test data (12 policies, 25 product pages, 200 past tickets), the known-answer set (60 labelled questions over 399 chunks), and the index (all 399 chunks embedded with Voyage `voyage-4` in Supabase Postgres). Next is Phase 4, retrieval and the eval harness.
