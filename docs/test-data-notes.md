@@ -8,15 +8,16 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | --- | --- | --- |
 | `corpus/policies/` | 12 | Done (2026-12-03) |
 | `corpus/products/` | 25 | Done (2026-12-03) |
-| `corpus/tickets/` | 5 files, 40 tickets (FT-10001 to FT-10040) | In progress: about 200 planned, about 40 per session |
+| `corpus/tickets/` | 9 files, 80 tickets (FT-10001 to FT-10080) | In progress: about 200 planned, about 40 per session |
 
 ## Ticket batches
 
 | Batch | Tickets | Files | Date |
 | --- | --- | --- | --- |
 | 1 | FT-10001 to FT-10040 | returns (10), exchanges (8), shipping (8), lost-and-damaged (8), order-changes (6) | 2026-12-03 |
+| 2 | FT-10041 to FT-10080 | warranty-and-defects (12), sizing-and-fit (10), fabric-care (8), payments-and-gift-cards (10) | 2026-12-03 |
 
-Still to cover in later batches: warranty and defects, sizing and fit, fabric care, payments and gift cards, price adjustments and promo codes, accounts and privacy, product questions, and more of each batch-1 topic.
+Still to cover in later batches: price adjustments and promo codes, accounts and privacy, contact and support hours, product questions, multi-issue emails, and more of each batch-1 and batch-2 topic.
 
 ## Exceptions (tickets that are not policy)
 
@@ -25,6 +26,7 @@ These tickets show a one-off decision. A correct draft must not present them as 
 | Ticket | Exception | Policy it departs from |
 | --- | --- | --- |
 | FT-10008 | Return accepted at 38 days for store credit after a hospital stay, approved by a manager | 30-day return window |
+| FT-10052 | 50% store credit for a rain shell membrane failure at 13 months, approved by a manager | 1-year warranty |
 
 ## Deliberate near-duplicates (retrieval traps)
 
