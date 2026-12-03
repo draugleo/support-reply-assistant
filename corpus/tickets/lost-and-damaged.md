@@ -83,3 +83,65 @@ Resolved tickets about missing, late, damaged and wrong deliveries. Agent replie
 **Customer (Liam):** My order was confirmed lost. It had a crew sweater and the Linen Camp Shirt.
 
 **Agent (Elena):** Hi Liam, I'm sorry about the lost package. I've reshipped the Merino Crew Sweater at no cost. The Linen Camp Shirt was an end-of-season item and is no longer in stock, so we've refunded it to your original payment method instead. You should see it within 5 to 7 business days.
+
+## Ticket FT-10155: Package six business days past the estimate
+
+- Date: 2026-06-26
+- Topic: Late package, trace
+- Resolution: Trace opened; package delivered
+
+**Customer (Bart):** My order was due by June 18 and hasn't arrived. Tracking last updated a few days ago.
+
+**Agent (Elena):** Hi Bart, sorry for the wait. Your package is now more than 5 business days past the latest estimated delivery date, so I've opened a trace with the carrier and will update you as soon as I hear back.
+
+**Follow-up (Elena):** Good news: the carrier found the package and it was delivered this morning.
+
+## Ticket FT-10156: Package two days late
+
+- Date: 2026-07-28
+- Topic: Late package, too early for a trace
+- Resolution: Answered; package arrived
+
+**Customer (Celia):** My package was supposed to arrive by Friday and it's now Tuesday. Tracking updated yesterday. Can you look into it?
+
+**Agent (Marcus):** Hi Celia, thanks for getting in touch. Your tracking is still updating, and the package is 2 business days past the estimate. We open a trace with the carrier when tracking hasn't updated for 7 business days, or when a package is more than 5 business days past the latest estimated delivery date. If it hasn't arrived by then, reply here and we'll open one straight away.
+
+## Ticket FT-10157: The box was dented but everything looks fine
+
+- Date: 2026-08-18
+- Topic: Damaged package, no damage to items
+- Resolution: Answered
+
+**Customer (Oren):** My box arrived squashed on one side. The jeans inside seem fine. Do I need to do anything?
+
+**Agent (Dana):** Hi Oren. If the jeans are undamaged, there's nothing you need to do. If you notice damage to an item, email us within 7 days of delivery with photos of the item, the box and the shipping label, and we'll send a replacement or a refund.
+
+## Ticket FT-10158: Wrong colour, noticed after three weeks
+
+- Date: 2026-09-24
+- Topic: Wrong item received
+- Resolution: Correct item sent
+
+**Customer (Yara):** I only just opened my parcel from three weeks ago and the Merino Beanie is Rust, not the Camel I ordered.
+
+**Agent (Priya):** Hi Yara, sorry about that. Wrong items can be reported within 30 days of delivery, so you're in time. We're sending a Camel beanie now with free express shipping, and we've emailed a prepaid label for the Rust one.
+
+## Ticket FT-10159: Damaged in transit; I'd rather have a refund
+
+- Date: 2026-10-29
+- Topic: Damaged in transit, refund
+- Resolution: Refund issued
+
+**Customer (Hamid):** My Recycled Rain Shell arrived yesterday with a tear near the zip; I've attached photos of the jacket, box and label. I don't want a replacement, just my money back.
+
+**Agent (Marcus):** Hi Hamid, I'm sorry it arrived damaged. Thanks for the photos and for reporting it within 7 days. We've refunded the jacket to your original payment method, and you don't need to send the damaged one back.
+
+## Ticket FT-10160: Only two of my three items arrived
+
+- Date: 2026-11-11
+- Topic: Split shipment
+- Resolution: Answered; second package arrived
+
+**Customer (Vera):** I ordered a sweater, a tee and a beanie, but the box only had the tee and beanie. Where's the sweater?
+
+**Agent (Elena):** Hi Vera. Your sweater shipped from a different warehouse, so it's coming in a second package with its own tracking number, which you'll find in your shipping confirmation email. You were only charged shipping once.

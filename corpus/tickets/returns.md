@@ -101,3 +101,83 @@ Resolved tickets about returns and refunds. Agent replies follow the Returns and
 **Customer (Mia):** I paid with Afterpay and I'm returning one of the three items. I've already made two payments. How does the refund work?
 
 **Agent (Priya):** Hi Mia. For Afterpay orders we refund Afterpay, not your card directly. Afterpay then adjusts your remaining installments, and if the refund is more than what's left to pay, Afterpay returns the difference from what you've already paid. You can see the updated schedule in your Afterpay account once we process the return, which happens within 3 business days of it reaching our warehouse.
+
+## Ticket FT-10135: I took the tags off but never wore it
+
+- Date: 2026-06-18
+- Topic: Returns, tags removed
+- Resolution: Request declined
+
+**Customer (Noemi):** I cut the tags off the Oxford Button-Down before trying it on. It's never been worn. Can I still return it?
+
+**Agent (Marcus):** Hi Noemi, I'm sorry, but we can only accept returns with the original tags attached, along with being unworn and unwashed, so I'm unable to accept this shirt. If a manufacturing defect shows up later, it's covered by our 1-year warranty.
+
+## Ticket FT-10136: When will my PayPal refund arrive?
+
+- Date: 2026-07-08
+- Topic: Returns, refund timing, PayPal
+- Resolution: Answered
+
+**Customer (Graham):** Your warehouse got my return two days ago. I paid with PayPal. When will I see the money?
+
+**Agent (Priya):** Hi Graham. We process returns within 3 business days of the package reaching our warehouse, and you'll get an email when the refund is issued. PayPal refunds usually appear within 2 business days after that.
+
+## Ticket FT-10137: Do I get my shipping cost back?
+
+- Date: 2026-07-30
+- Topic: Returns, original shipping charges
+- Resolution: Answered
+
+**Customer (Lena):** I'm returning my whole order because nothing fit. Will you refund the USD 6.95 I paid for shipping?
+
+**Agent (Dana):** Hi Lena, sorry nothing worked out. The return itself is free in the US, but original shipping charges aren't refunded unless the return is because of our error, such as a wrong item or a defect. So the USD 6.95 won't be refunded on this order.
+
+## Ticket FT-10138: Can I return a beanie?
+
+- Date: 2026-08-13
+- Topic: Returns, accessories
+- Resolution: Return started
+
+**Customer (Wyatt):** The socks page says you can't return opened packs. Does that apply to the Merino Beanie too? I tried it on once and the tags are still on.
+
+**Agent (Elena):** Hi Wyatt. No, the sealed-bag rule only applies to underwear, socks and swimwear bottoms. The Merino Beanie follows our normal policy, so you can return it within 30 days of delivery if it's unworn with the tags attached. Trying it on is fine.
+
+## Ticket FT-10139: Getting duties back on a Canadian return
+
+- Date: 2026-08-31
+- Topic: Returns, Canada, duties
+- Resolution: Answered
+
+**Customer (Genevieve):** I'm returning a parka to you from Toronto. Will you refund the duties I paid on the order?
+
+**Agent (Marcus):** Hi Genevieve. We refund the item, minus CAD 8 for the return label, but we don't refund the duties paid on the original order. You may be able to reclaim them from the Canada Border Services Agency (CBSA).
+
+## Ticket FT-10140: Tee shrank after one wash; can I return it?
+
+- Date: 2026-09-17
+- Topic: Returns, washed item, shrinkage
+- Resolution: Request declined; care advice given
+
+**Customer (Bea):** I washed my Everyday Organic Tee once, on hot, and dried it in the dryer. It's shorter now. Can I return it?
+
+**Agent (Priya):** Hi Bea, I'm sorry. We can't accept returns of washed items, and shrinkage from washing or drying against the care label isn't covered by the warranty. Our cotton tees are pre-washed and shrink less than 3% if washed cold and dried on low heat or hung to dry; hot washes and high heat shrink them more.
+
+## Ticket FT-10141: How much store credit for my jeans?
+
+- Date: 2026-10-10
+- Topic: Returns, store credit
+- Resolution: Return started for store credit
+
+**Customer (Ezra):** If I return my USD 118 Straight Jean for store credit instead of a refund, how much would I get?
+
+**Agent (Dana):** Hi Ezra. We add a 10% bonus to store credit, so you'd get USD 129.80. It's issued as a digital gift card, doesn't expire and can't be exchanged for cash.
+
+## Ticket FT-10142: Is it 30 days from the order or from delivery?
+
+- Date: 2026-11-04
+- Topic: Returns, return window
+- Resolution: Return accepted
+
+**Customer (Nina):** I ordered on October 1 and the package arrived on October 7. Today is November 4. Am I too late to return it?
+
+**Agent (Elena):** Hi Nina. You're still in time. The 30-day window starts on the delivery date shown in your tracking, not the order date, so your window runs until November 6. Please start the return at fernhillthreads.com/returns today so it's registered in time.

@@ -8,7 +8,7 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | --- | --- | --- |
 | `corpus/policies/` | 12 | Done (2026-12-03) |
 | `corpus/products/` | 25 | Done (2026-12-03) |
-| `corpus/tickets/` | 13 files, 120 tickets (FT-10001 to FT-10120) | In progress: about 200 planned, about 40 per session |
+| `corpus/tickets/` | 14 files, 160 tickets (FT-10001 to FT-10160) | In progress: about 200 planned, about 40 per session |
 
 ## Ticket batches
 
@@ -17,8 +17,11 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | 1 | FT-10001 to FT-10040 | returns (10), exchanges (8), shipping (8), lost-and-damaged (8), order-changes (6) | 2026-12-03 |
 | 2 | FT-10041 to FT-10080 | warranty-and-defects (12), sizing-and-fit (10), fabric-care (8), payments-and-gift-cards (10) | 2026-12-03 |
 | 3 | FT-10081 to FT-10120 | price-adjustments-and-promotions (12), accounts-and-privacy (8), contact-and-support (6), product-questions (14) | 2026-12-03 |
+| 4 | FT-10121 to FT-10160 | multi-issue-emails (14, new); added to returns (8), exchanges (6), shipping (6), lost-and-damaged (6) | 2026-12-03 |
 
-Still to cover in later batches: multi-issue emails, and more of each earlier topic.
+Still to cover in later batches: more of each earlier topic, and more multi-issue emails.
+
+Multi-issue tickets (FT-10121 to FT-10134) each need chunks from two or more documents, so they are the main test of Recall@5 for questions with more than one right chunk.
 
 Within each file, tickets are in ID order; dates are not in order across IDs.
 
@@ -47,6 +50,10 @@ These facts look alike, so vector search alone is likely to mix them up. Questio
 | Final Sale | Cannot return or exchange | Still covered by the warranty for defects |
 | Store credit | 10% bonus when chosen for a return | Gift cards: no expiry, no cash |
 | Promo codes | Cannot be added after ordering | Can cancel within 1 hour and reorder with the code |
+| Window start | Returns and exchanges: counted from the delivery date | Price adjustment: counted from the order date |
+| Free shipping | US: USD 75 or more after discounts | Canada: CAD 120 or more |
+| Late package | Trace: more than 5 business days past the estimate | Lost package: report within 14 days of the estimate |
+| Missing item | Split shipment: second package, own tracking number | Lost package: claim and reship |
 
 ## Product-level traps
 

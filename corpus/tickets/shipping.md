@@ -81,3 +81,63 @@ Resolved tickets about shipping options, costs, timing and tracking. Agent repli
 **Customer (Leo):** I got my shipping email two hours ago but the tracking says no information found. Is something wrong?
 
 **Agent (Elena):** Hi Leo. That's normal: tracking can take up to 24 hours to show the first scan after the carrier picks up the package. Please check again tomorrow, and reply here if it's still blank after 24 hours.
+
+## Ticket FT-10149: Express shipping to an APO address
+
+- Date: 2026-06-30
+- Topic: Shipping, APO/FPO
+- Resolution: Answered
+
+**Customer (Sgt. Ramos):** I'm stationed overseas with an APO address. Can I get Express shipping on a parka?
+
+**Agent (Marcus):** Hi, and thank you for writing. We ship to APO/FPO addresses, but Express isn't available to them, so your order will ship Standard. Standard delivery to APO/FPO addresses can take up to 10 business days.
+
+## Ticket FT-10150: Free shipping to Canada at CAD 115?
+
+- Date: 2026-07-20
+- Topic: Shipping, Canada, free shipping threshold
+- Resolution: Answered; customer added a beanie
+
+**Customer (Aurelie):** My cart is CAD 115. Why is there a CAD 12 shipping charge?
+
+**Agent (Elena):** Hi Aurelie. Canadian orders ship for a flat CAD 12, and shipping is free on orders of CAD 120 or more. Your cart is CAD 5 below that, so the CAD 12 charge applies.
+
+## Ticket FT-10151: Ordered on Saturday, when will it ship?
+
+- Date: 2026-08-29
+- Topic: Shipping, processing time
+- Resolution: Answered
+
+**Customer (Fred):** I just ordered this Saturday morning. Will it go out today?
+
+**Agent (Priya):** Hi Fred. Orders placed on weekends and US holidays are packed the next business day, so your order will be packed on Monday. You'll get a shipping confirmation email with a tracking link once it leaves our warehouse.
+
+## Ticket FT-10152: Express order before noon: when will it arrive?
+
+- Date: 2026-09-15
+- Topic: Shipping, Express, processing time
+- Resolution: Answered
+
+**Customer (Lydia):** If I order with Express now, at 11 a.m. Eastern on Tuesday, when will I get it? I need it for a trip on Friday.
+
+**Agent (Dana):** Hi Lydia. Orders placed before 12 p.m. Eastern Time on a business day are packed the same day, and Express takes 1 to 2 business days after dispatch. Ordering now, it should arrive on Wednesday or Thursday. Express costs USD 18, and it isn't available to PO boxes, APO/FPO addresses, Alaska, Hawaii or US territories.
+
+## Ticket FT-10153: Do you ship to Puerto Rico?
+
+- Date: 2026-10-14
+- Topic: Shipping, US territories
+- Resolution: Answered
+
+**Customer (Marisol):** Can I order from San Juan, Puerto Rico?
+
+**Agent (Marcus):** Hi Marisol. Yes, we ship to US territories, including Puerto Rico. Orders there ship Standard, as Express isn't available to US territories, and delivery can take up to 10 business days.
+
+## Ticket FT-10154: Sale order hasn't shipped after two days
+
+- Date: 2026-11-27
+- Topic: Shipping, processing time during sales
+- Resolution: Answered; order shipped the next day
+
+**Customer (Agnes):** I ordered in your sale on Wednesday and it still hasn't shipped. Is something wrong?
+
+**Agent (Priya):** Hi Agnes, thanks for checking. During sale events, orders can take up to 3 business days to pack, and we post a banner on the site when this applies. Your order is in the queue, and you'll get a shipping confirmation email with tracking as soon as it leaves the warehouse.

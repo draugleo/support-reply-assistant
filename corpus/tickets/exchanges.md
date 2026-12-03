@@ -81,3 +81,63 @@ Resolved tickets about size and colour exchanges. Agent replies follow the Excha
 **Customer (Zoe):** I got the Lightweight Down Vest in S on sale but need an XL. Can I exchange?
 
 **Agent (Priya):** Hi Zoe, I'm sorry about the size. The vest is Final Sale, as it was discounted more than 40%, so it can't be exchanged or returned. If the vest develops a manufacturing defect, such as a broken zip, it's still covered by our 1-year warranty.
+
+## Ticket FT-10143: Do I have to wait for my return to arrive?
+
+- Date: 2026-06-23
+- Topic: Exchanges, timing
+- Resolution: Answered
+
+**Customer (Pia):** I'm exchanging my Fleece Jogger for a smaller size. Do you wait until my return reaches you before sending the new one?
+
+**Agent (Dana):** Hi Pia. No: we ship the replacement as soon as the carrier scans your return package, so you don't have to wait for it to reach our warehouse.
+
+## Ticket FT-10144: Same chinos, different colour
+
+- Date: 2026-07-16
+- Topic: Exchanges, colour
+- Resolution: Exchange started
+
+**Customer (Rafael):** Can I swap my Navy Organic Chinos for Olive in the same size?
+
+**Agent (Priya):** Hi Rafael. Yes: an exchange can be for a different colour as well as a different size of the same product. Choose **Exchange** at fernhillthreads.com/returns and pick Olive. The new colour is reserved as soon as you submit the request.
+
+## Ticket FT-10145: Exchanging after 35 days
+
+- Date: 2026-08-24
+- Topic: Exchanges, outside 30 days
+- Resolution: Request declined
+
+**Customer (Ula):** My Waffle Henley was delivered 35 days ago and it's a bit big. Can I still exchange it?
+
+**Agent (Marcus):** Hi Ula, sorry, exchanges are available within 30 days of delivery, so the window has closed for this henley. If a manufacturing defect appears, it's covered by our 1-year warranty.
+
+## Ticket FT-10146: Exchanging a sweatshirt I washed once
+
+- Date: 2026-09-19
+- Topic: Exchanges, washed item
+- Resolution: Request declined
+
+**Customer (Damien):** I washed my Loopback Crew Sweatshirt once before deciding it's too big. Can I exchange it for a smaller size?
+
+**Agent (Elena):** Hi Damien, I'm sorry, but exchanged items need to be unworn, unwashed and have their tags attached, so I can't exchange a washed sweatshirt. For next time, the sweatshirt is a relaxed fit: take one size down for a regular fit.
+
+## Ticket FT-10147: Will my new size sell out before my return arrives?
+
+- Date: 2026-10-11
+- Topic: Exchanges, reserved size
+- Resolution: Answered
+
+**Customer (Celeste):** Only two of the size S Rain Shell are left. If I start an exchange today, could it sell out before you get my M back?
+
+**Agent (Dana):** Hi Celeste. No: we reserve the new size for you as soon as you submit the exchange request, so it's held while your return is on its way.
+
+## Ticket FT-10148: Exchanging a pocket tee for an XS from Canada
+
+- Date: 2026-11-13
+- Topic: Exchanges, size range, Canada
+- Resolution: Returned for a refund; customer ordered the Everyday Organic Tee
+
+**Customer (Margaux):** I'm in Ottawa. My Heavyweight Pocket Tee in S is too big. Can I exchange it for an XS?
+
+**Agent (Priya):** Hi Margaux. The Heavyweight Pocket Tee isn't made in XS, so there's no smaller size to exchange for. You can return it for a refund instead; from Canada, CAD 8 is deducted for the return label. If you'd like a tee in XS, the Everyday Organic Tee comes in XS to XXL.
