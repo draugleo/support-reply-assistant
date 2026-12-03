@@ -7,7 +7,7 @@ Notes for writing the known-answer set. Not indexed: this file is never part of 
 | Folder | Files | Status |
 | --- | --- | --- |
 | `corpus/policies/` | 12 | Done (2026-12-03) |
-| `corpus/products/` | 0 | To do: about 25 product pages |
+| `corpus/products/` | 25 | Done (2026-12-03) |
 | `corpus/tickets/` | 0 | To do: about 200 past resolved tickets |
 
 ## Deliberate near-duplicates (retrieval traps)
@@ -26,9 +26,26 @@ These facts look alike, so vector search alone is likely to mix them up. Questio
 | Store credit | 10% bonus when chosen for a return | Gift cards: no expiry, no cash |
 | Promo codes | Cannot be added after ordering | Can cancel within 1 hour and reorder with the code |
 
+## Product-level traps
+
+| Topic | Fact | Look-alike |
+| --- | --- | --- |
+| Rain protection | Recycled Rain Shell: waterproof, 10,000 mm, taped seams | Insulated Parka: water-resistant only, not for downpours |
+| Final Sale products | Linen Camp Shirt (USD 49, was 88) and Lightweight Down Vest (USD 79, was 138) | Both still covered by the 1-year warranty |
+| Hygiene returns | Boxer briefs, socks, swim shorts: only if unopened in sealed bag | Merino Beanie: normal 30-day returns |
+| Stretch with wear | Both jeans: stretch about half a size | Organic Chino: relaxes less than denim |
+| Dye transfer | Rinse Indigo denim: normal, not a defect | Pocket Tee Forest and Washed Blue: bleed in first two washes |
+| Hemming | No hemming on jeans or linen trousers | Oxford shirt: no sleeve lengths or tailoring |
+| Sizing direction | Unisex items: women size down one | Women's items (tank, cardigan, legging): do not size down |
+| Size range gaps | Heavyweight Pocket Tee: no XS | Down Vest: only XS, S, XL left |
+| Pilling | Merino crew and cardigan: normal | Warranty: covered only within 60 days and over a large area |
+| Tumble dry damage | Rib Tank and Legging: high heat damages elastane, not covered | Merino: never tumble dry, shrinkage not covered |
+| Certifications | Merino: RWS; down: RDS | Organic cotton: no certification named (trick question) |
+| Made in | Portugal, Peru, Lithuania, Italy, New Zealand, Mexico, Vietnam, USA | Per product |
+
 ## Exact-match terms (where keyword search should help)
 
-Afterpay, APO/FPO, PO box, CBSA, GST/HST, merino, inseam, fernhillthreads.com/returns, wholesale@, product names and SKUs (once product pages exist).
+Afterpay, APO/FPO, PO box, CBSA, GST/HST, merino, inseam, fernhillthreads.com/returns, wholesale@, RWS, RDS, YKK, 10,000 mm, 650-fill, SKUs (FT-TEE-01 and so on), colour names (Rinse Indigo, Signal Orange, Coral Stripe).
 
 ## Not covered by the corpus (for trick questions)
 
