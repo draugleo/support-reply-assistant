@@ -7,7 +7,7 @@ Portfolio project for a fictional business: **Fernhill Threads**, a direct-to-co
 ## How it works
 
 1. **Indexing**: store documents are chunked by heading (one chunk per policy or product section, one per ticket; rules in `src/chunker.py`), embedded with Voyage AI and stored in Postgres (pgvector + full-text index).
-2. **Question path**: a new email triggers n8n, which calls the Python service. The service runs hybrid search (vector + keyword, fused with RRF), reranks the top 30 chunks down to 5, and has Claude draft a cited reply or a handoff.
+2. **Question path**: a new email triggers n8n, which calls the Python service. The service resolves any SKU in the email to its product name, runs hybrid search (vector + keyword, fused with RRF), reranks the top 50 candidates with Voyage `rerank-3`, keeps the best 5 with at most 2 past tickets among them, and has Claude draft a cited reply or a handoff.
 3. **Approval**: the draft goes to Slack with Approve, Edit and Reject. Nothing is sent without a person's approval.
 4. **Evaluation**: `eval/` holds a known-answer set of labelled questions. The eval script runs the same retrieval and drafting code and reports Recall@5, MRR and judge-graded answer quality.
 
@@ -35,12 +35,27 @@ cp .env.example .env                                     # then fill in VOYAGE_A
 .venv/Scripts/python src/index.py                        # create the table, embed, upsert
 .venv/Scripts/python src/index.py --check                # confirm the database matches the corpus
 .venv/Scripts/python eval/eval.py                        # retrieval runs A-D on the tuning set
+.venv/Scripts/python eval/judge.py                       # draft and judge answers on the tuning set
 ```
 
 Run D (the local bge reranker) needs the optional packages in `requirements-local.txt` (CPU torch, sentence-transformers, a 2.3 GB model download). Without them, use `eval/eval.py --runs A,B,C`.
 
 `src/index.py` embeds each chunk with `voyage-4` (1024 dimensions) and stores it in the `chunks` table (`src/schema.sql`), with an HNSW vector index and a generated full-text column. It can be run again at any time: chunks whose text has not changed are not re-embedded, and rows for deleted chunks are removed.
 
+## Drafting service
+
+`src/draft.py` sends the top 5 reranked chunks to Claude Opus 5.5 (effort `high`), each as its own document with Citations turned on, so every cited sentence maps back to a chunk ID. The first line of Claude's output is `DECISION: reply` or `DECISION: handoff`; a handoff carries a note for the support agent instead of a customer email. Anything unexpected (no decision line, a refusal, a draft cut off at `max_tokens`) also becomes a handoff. Requests use the server-side refusal fallback (`fallbacks: "default"`).
+
+`src/app.py` serves it:
+
+```
+.venv/Scripts/python -m uvicorn app:app --app-dir src --host 127.0.0.1 --port 8000
+curl -X POST localhost:8000/answer -H "X-API-Key: $ANSWER_API_KEY" -H "Content-Type: application/json" \
+     -d '{"subject": "Wrong size", "body": "Can I swap my jeans for a smaller size?"}'
+```
+
+`POST /answer` needs the `X-API-Key` header to match `ANSWER_API_KEY` in `.env` (401 otherwise, 503 if the server has no key set); the API docs pages are turned off. The response holds `decision`, `text`, `marked_text` (the draft with `[n]` citation markers), `citations` (source number, chunk ID, cited text), `sources` (the 5 chunks with rerank scores), `reason`, `model` and token counts. One request takes about 15 seconds.
+
 ## Status
 
-Phases 1 to 4 of 7 are done: the test data (12 policies, 25 product pages, 200 past tickets), the known-answer set (60 labelled questions over 399 chunks), the index (all 399 chunks embedded with Voyage `voyage-4` in Supabase Postgres), and retrieval with the eval harness (runs A to D on the tuning set; Voyage `rerank-3` scored best). Next is Phase 5, drafting.
+Phases 1 to 5 of 7 are done: the test data (12 policies, 25 product pages, 200 past tickets), the known-answer set (60 labelled questions over 399 chunks), the index (all 399 chunks embedded with Voyage `voyage-4` in Supabase Postgres), retrieval with the eval harness (Voyage `rerank-3` scored best), and drafting (the `/answer` service, tuned on the 40 tuning questions: Correct 98%, Faithful 100%, Right refusal 100%; tuning-set figures, the held-out 20 have not been run; see `eval/README.md`). Next is Phase 6, the n8n workflow with Slack approval.

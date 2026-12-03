@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import voyage
 
 CANDIDATES = 30
+POOL = 50
 TOP_K = 5
+MAX_TICKETS = 2
 RRF_K = 60
 BGE_MODEL = "BAAI/bge-reranker-v2-m3"
 
@@ -87,11 +90,64 @@ def rerank_bge(question: str, hits: list[Hit], top: int = TOP_K) -> list[Hit]:
     return apply_scores(hits, bge_scores(question, hits), top)
 
 
+SKU_RE = re.compile(r"(?<![\w-])FT-[A-Z]{2,4}-\d{2}(?![\w-])", re.IGNORECASE)
+_skus: dict[str, str] | None = None
+
+
+def sku_names(conn) -> dict[str, str]:
+    global _skus
+    if _skus is None:
+        rows = conn.execute("select text from chunks where id like 'prd:%:at-a-glance'").fetchall()
+        _skus = {}
+        for (text,) in rows:
+            m = re.search(r"SKU:\s*(FT-[A-Z]+-\d+)", text)
+            if m:
+                _skus[m.group(1).upper()] = text.split(" > ", 1)[0].strip()
+    return _skus
+
+
+def expand_skus(question: str, names: dict[str, str]) -> str:
+    found = []
+    for m in SKU_RE.finditer(question):
+        sku = m.group(0).upper()
+        if sku in names and sku not in found:
+            found.append(sku)
+    if not found:
+        return question
+    return question + "\n\n" + " ".join(f"({sku} is the {names[sku]}.)" for sku in found)
+
+
+def candidates(conn, query: str, query_vector: list[float], pool: int = POOL) -> list[Hit]:
+    return rrf([vector_search(conn, query_vector), keyword_search(conn, query)], top=pool)
+
+
+def is_ticket(chunk_id: str) -> bool:
+    return chunk_id.startswith("tkt:")
+
+
+def select(ranked: list[Hit], top: int = TOP_K, max_tickets: int | None = MAX_TICKETS) -> list[Hit]:
+    if max_tickets is None:
+        return ranked[:top]
+    out, tickets = [], 0
+    for h in ranked:
+        if is_ticket(h.id):
+            if tickets >= max_tickets:
+                continue
+            tickets += 1
+        out.append(h)
+        if len(out) == top:
+            break
+    return out
+
+
 def retrieve(conn, question: str, reranker: str = "voyage") -> list[Hit]:
-    qvec = voyage.embed([question], input_type="query")[0]
-    fused = rrf([vector_search(conn, qvec), keyword_search(conn, question)])
+    query = expand_skus(question, sku_names(conn))
+    qvec = voyage.embed([query], input_type="query")[0]
+    pool = candidates(conn, query, qvec)
     if reranker == "voyage":
-        return rerank_voyage(question, fused)
-    if reranker == "bge":
-        return rerank_bge(question, fused)
-    return fused[:TOP_K]
+        ranked = rerank_voyage(query, pool, top=len(pool))
+    elif reranker == "bge":
+        ranked = rerank_bge(query, pool, top=len(pool))
+    else:
+        return pool[:TOP_K]
+    return select(ranked)

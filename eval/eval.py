@@ -26,6 +26,7 @@ RUN_NAMES = {
     "B": "Hybrid (vector + keyword, RRF)",
     "C": f"Hybrid + Voyage {voyage.RERANK_MODEL}",
     "D": "Hybrid + bge-reranker-v2-m3 (local)",
+    "E": f"SKU expansion, hybrid pool {R.POOL} + Voyage {voyage.RERANK_MODEL}, at most {R.MAX_TICKETS} tickets in the top {R.TOP_K}",
 }
 
 
@@ -69,6 +70,14 @@ def cached_scores(cache: Cache, model: str, question: str, hits: list[R.Hit], sc
     return scores
 
 
+def rerank_pool(cache: Cache, conn, query: str, qvec: list[float], max_tickets=R.MAX_TICKETS) -> list[R.Hit]:
+    pool = R.candidates(conn, query, qvec)
+    s = cached_scores(cache, voyage.RERANK_MODEL, query, pool,
+                      lambda q, h: voyage.rerank(q, [x.text for x in h]))
+    ranked = R.apply_scores(pool, s, top=len(pool))
+    return R.select(ranked, top=len(ranked), max_tickets=max_tickets)
+
+
 def first_rank(ids: list[str], relevant: set[str]) -> int | None:
     return next((i for i, c in enumerate(ids, start=1) if c in relevant), None)
 
@@ -89,7 +98,7 @@ def score(ids: list[str], row: dict) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description="Score retrieval runs A-D on the known-answer set.")
     parser.add_argument("--split", choices=["tune", "holdout"], default="tune")
     parser.add_argument("--confirm-holdout", action="store_true",
                         help="required with --split holdout; score it once, in Phase 7")
@@ -110,6 +119,9 @@ def main() -> int:
 
     records = []
     with connect() as conn:
+        if "E" in runs:
+            queries = [R.expand_skus(r["question"], R.sku_names(conn)) for r in rows]
+            query_vectors = embed_questions(queries)
         for n, (row, qvec) in enumerate(zip(rows, vectors), start=1):
             q = row["question"]
             vec = R.vector_search(conn, qvec)
@@ -123,6 +135,9 @@ def main() -> int:
             if "D" in runs:
                 s = cached_scores(bge_cache, R.BGE_MODEL, q, fused, R.bge_scores)
                 ranked["D"] = [h.id for h in R.apply_scores(fused, s, top=len(fused))]
+            if "E" in runs:
+                ranked["E"] = [h.id for h in rerank_pool(voyage_cache, conn, queries[n - 1],
+                                                          query_vectors[n - 1])]
             pool = [h.id for h in fused]
             groups = gold_groups(row["gold_chunks"])
             records.append({

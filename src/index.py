@@ -111,7 +111,7 @@ def run_check(chunks: list[Chunk]) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description="Embed the corpus chunks with Voyage and upsert them into Postgres.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="count only; no API or DB")
     mode.add_argument("--check", action="store_true", help="compare the DB with the corpus")
