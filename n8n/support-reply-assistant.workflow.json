@@ -1,0 +1,592 @@
+{
+  "name": "Support Reply Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "labelIds": [
+            "INBOX"
+          ],
+          "q": "-from:me",
+          "readStatus": "unread"
+        },
+        "maxResults": 10,
+        "options": {}
+      },
+      "id": "633d7be9-5845-5a63-a8d8-5c03f20ff667",
+      "name": "New support email",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const m = item.json;\n  const from = (m.from && m.from.value && m.from.value[0]) || {};\n  const headers = m.headers || {};\n  const header = (k) => String(headers[k] || headers[k.toLowerCase()] || '');\n  const automated = /auto-(replied|generated)/i.test(header('auto-submitted'))\n    || /^(bulk|list|junk)$/i.test(header('precedence').trim())\n    || /^(no-?reply|mailer-daemon|postmaster)@/i.test(from.address || '');\n  let body = String(m.text || '').replace(/\\r\\n/g, '\\n');\n  body = body.split(/\\n(?:On [^\\n]+wrote:|-{2,} ?Original Message ?-{2,}|From: [^\\n]+\\nSent: )/)[0].trim();\n  if (automated || !body) continue;\n  out.push({ json: {\n    message_id: m.id,\n    thread_id: m.threadId,\n    sender: (m.from && m.from.text) || from.address || '',\n    subject: String(m.subject || '').slice(0, 300),\n    body: body.slice(0, 8000),\n  }});\n}\nreturn out;"
+      },
+      "id": "0f0a1d42-3eca-5490-9ba6-6f063429c6aa",
+      "name": "Prepare email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/answer",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ subject: $json.subject, body: $json.body, message_id: $json.message_id, thread_id: $json.thread_id, sender: $json.sender }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b6fe7423-6d71-54ba-9011-8c7e595119ff",
+      "name": "Draft reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d97a4117-dc9a-5566-84d3-c64a8791e4d4",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "reply",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2f51d254-7677-5019-b70d-16b0c8beaab4",
+      "name": "Reply or handoff?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        680,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "support-replies"
+        },
+        "message": "={{ $json.review_text }}",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Decision",
+              "fieldName": "action",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Send this reply"
+                  },
+                  {
+                    "option": "Reject (a person will reply)"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Reply to send (edit it here if needed)",
+              "fieldName": "reply",
+              "fieldType": "textarea",
+              "defaultValue": "={{ $json.text }}"
+            },
+            {
+              "fieldLabel": "Note (optional, kept in the run log)",
+              "fieldName": "note",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "messageButtonLabel": "Review draft",
+          "responseFormTitle": "Review the draft reply",
+          "responseFormDescription": "Send the reply as it is, edit it first, or reject it. Nothing is sent to the customer until you submit Send.",
+          "responseFormButtonLabel": "Submit",
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 24,
+              "resumeUnit": "hours"
+            }
+          },
+          "appendAttribution": false
+        }
+      },
+      "id": "b0b9eab4-ccae-52f4-817b-54f2d5d8427a",
+      "name": "Ask reviewer in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        900,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/runs/{{ $('Draft reply').item.json.run_id }}/review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: !$json.data ? 'timeout' : (String($json.data.action || '').startsWith('Send') ? 'send' : 'reject'), final_text: ($json.data && $json.data.reply) || '', reviewer: 'slack form', note: ($json.data && $json.data.note) || '' }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "37b4a037-64c9-55d4-81c1-373817e4bee7",
+      "name": "Record review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        -200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "271257d9-d62b-5a2d-869b-b0a8215fa979",
+              "leftValue": "={{ $json.send }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bb30d5da-b298-5a3a-ab8a-4835e8d1bb59",
+      "name": "Send?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1340,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Prepare email').item.json.message_id }}",
+        "emailType": "text",
+        "message": "={{ $json.final_text }}",
+        "options": {
+          "appendAttribution": false,
+          "replyToSenderOnly": true
+        }
+      },
+      "id": "ad2340e0-4e79-5038-b00a-739bcb9c6597",
+      "name": "Send reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1560,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/runs/{{ $('Draft reply').item.json.run_id }}/sent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sent_message_id: $json.id }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "9a499add-ae1a-5c49-9f76-3f1410c23f3e",
+      "name": "Record sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1780,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "support-replies"
+        },
+        "text": "=Sent the reply to {{ $('Prepare email').item.json.sender }} (\"{{ $('Prepare email').item.json.subject }}\"). Review: {{ $('Record review').item.json.review_action }}, similarity to the draft {{ $('Record review').item.json.edit_similarity }}.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "e6df2bb9-f843-5063-a9aa-1f918de16890",
+      "name": "Post: sent",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2000,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Prepare email').item.json.message_id }}",
+        "labelIds": [
+          "REPLACE_WITH_NEEDS_A_PERSON_LABEL_ID"
+        ]
+      },
+      "id": "65e3a73d-5d5b-59a0-82e8-365dddaae4b5",
+      "name": "Label: needs a person",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1560,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "support-replies"
+        },
+        "text": "=Not sent ({{ $('Record review').item.json.review_action }}): \"{{ $('Prepare email').item.json.subject }}\" from {{ $('Prepare email').item.json.sender }}. Labelled Needs a person in Gmail.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "19b53864-757b-5275-b0fe-3030969dda3c",
+      "name": "Post: not sent",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1780,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/runs/{{ $json.run_id }}/review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ action: 'handoff', reviewer: 'workflow' }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "16af5295-11e7-5e16-90b5-16995f8dc1b9",
+      "name": "Record handoff",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        100
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Prepare email').item.json.message_id }}",
+        "labelIds": [
+          "REPLACE_WITH_NEEDS_A_PERSON_LABEL_ID"
+        ]
+      },
+      "id": "1216d6e6-4fa0-55c3-9057-fea1dfe39e93",
+      "name": "Label: needs a person (handoff)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "support-replies"
+        },
+        "text": "={{ $('Draft reply').item.json.review_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "0f424275-f24a-5823-9000-0e937ba58c25",
+      "name": "Post handoff",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1340,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "support-replies"
+        },
+        "text": "=:warning: Support assistant error on \"{{ $('Prepare email').item.json.subject }}\" from {{ $('Prepare email').item.json.sender }}: {{ ($json.error && ($json.error.message || JSON.stringify($json.error))) || JSON.stringify($json).slice(0, 500) }}. The email has not been answered; reply by hand.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "5132b75c-fdc3-5c7f-b909-d30af958d902",
+      "name": "Alert: not answered",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        680,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "New support email": {
+      "main": [
+        [
+          {
+            "node": "Prepare email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare email": {
+      "main": [
+        [
+          {
+            "node": "Draft reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft reply": {
+      "main": [
+        [
+          {
+            "node": "Reply or handoff?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert: not answered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply or handoff?": {
+      "main": [
+        [
+          {
+            "node": "Ask reviewer in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask reviewer in Slack": {
+      "main": [
+        [
+          {
+            "node": "Record review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record review": {
+      "main": [
+        [
+          {
+            "node": "Send?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert: not answered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send?": {
+      "main": [
+        [
+          {
+            "node": "Send reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label: needs a person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reply": {
+      "main": [
+        [
+          {
+            "node": "Record sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record sent": {
+      "main": [
+        [
+          {
+            "node": "Post: sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label: needs a person": {
+      "main": [
+        [
+          {
+            "node": "Post: not sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record handoff": {
+      "main": [
+        [
+          {
+            "node": "Label: needs a person (handoff)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert: not answered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label: needs a person (handoff)": {
+      "main": [
+        [
+          {
+            "node": "Post handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "pinData": {},
+  "active": false
+}
