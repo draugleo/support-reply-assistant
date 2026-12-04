@@ -18,7 +18,6 @@
           "q": "-from:me",
           "readStatus": "unread"
         },
-        "maxResults": 10,
         "options": {}
       },
       "id": "633d7be9-5845-5a63-a8d8-5c03f20ff667",
@@ -27,7 +26,7 @@
       "typeVersion": 1.4,
       "position": [
         0,
-        0
+        32
       ]
     },
     {
@@ -39,8 +38,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        220,
-        0
+        664,
+        432
       ]
     },
     {
@@ -61,13 +60,13 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        0
+        888,
+        432
       ],
-      "onError": "continueErrorOutput",
       "retryOnFail": true,
       "maxTries": 2,
-      "waitBetweenTries": 5000
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -98,8 +97,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        680,
-        -100
+        1112,
+        368
       ]
     },
     {
@@ -117,9 +116,7 @@
           "values": [
             {
               "fieldLabel": "Decision",
-              "fieldName": "action",
               "fieldType": "dropdown",
-              "requiredField": true,
               "fieldOptions": {
                 "values": [
                   {
@@ -129,17 +126,16 @@
                     "option": "Reject (a person will reply)"
                   }
                 ]
-              }
+              },
+              "requiredField": true
             },
             {
               "fieldLabel": "Reply to send (edit it here if needed)",
-              "fieldName": "reply",
               "fieldType": "textarea",
               "defaultValue": "={{ $json.text }}"
             },
             {
               "fieldLabel": "Note (optional, kept in the run log)",
-              "fieldName": "note",
               "fieldType": "textarea"
             }
           ]
@@ -164,9 +160,10 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        900,
-        -200
-      ]
+        1336,
+        240
+      ],
+      "webhookId": "8e5d68bd-c51c-447b-a050-65c3bc2c9b2a"
     },
     {
       "parameters": {
@@ -186,8 +183,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1120,
-        -200
+        1560,
+        240
       ],
       "onError": "continueErrorOutput"
     },
@@ -221,8 +218,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1340,
-        -200
+        1784,
+        192
       ]
     },
     {
@@ -241,9 +238,10 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1560,
-        -300
-      ]
+        2008,
+        96
+      ],
+      "webhookId": "d75e8a2d-778d-4bbe-9201-fe82123e1d3b"
     },
     {
       "parameters": {
@@ -263,8 +261,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1780,
-        -300
+        2232,
+        96
       ]
     },
     {
@@ -285,9 +283,10 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        2000,
-        -300
-      ]
+        2456,
+        96
+      ],
+      "webhookId": "eff0feae-0f45-4b7a-b959-8db227f7fc05"
     },
     {
       "parameters": {
@@ -302,9 +301,10 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1560,
-        -100
-      ]
+        2008,
+        288
+      ],
+      "webhookId": "04cd97ba-dc5d-42b9-b5f5-c8e9007a9925"
     },
     {
       "parameters": {
@@ -324,9 +324,10 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        1780,
-        -100
-      ]
+        2232,
+        288
+      ],
+      "webhookId": "97af8712-54b3-4579-9888-82959fe6f4f6"
     },
     {
       "parameters": {
@@ -346,8 +347,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        900,
-        100
+        1336,
+        560
       ],
       "onError": "continueErrorOutput"
     },
@@ -364,9 +365,10 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1120,
-        100
-      ]
+        1560,
+        480
+      ],
+      "webhookId": "ddd6486a-9a07-42d4-b8de-fdb0199d62a8"
     },
     {
       "parameters": {
@@ -386,9 +388,10 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        1340,
-        100
-      ]
+        1784,
+        720
+      ],
+      "webhookId": "9942d777-bfd6-4336-a39b-683d1e445ce5"
     },
     {
       "parameters": {
@@ -408,8 +411,55 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        680,
-        260
+        1784,
+        528
+      ],
+      "webhookId": "c8223cfb-41ea-4ea3-80c8-1899713df875"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "001bdce2-4bcd-4c06-b10c-bcd32a1eb1dd",
+      "name": "Each email",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        220,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "2447e49a-8bcc-4c9a-bfb2-5464cae09f32",
+      "name": "Start a run for this email",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        132
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "8b8ac97a-611c-4ccb-9367-44212838ed23",
+      "name": "One email",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        432
       ]
     }
   ],
@@ -418,7 +468,7 @@
       "main": [
         [
           {
-            "node": "Prepare email",
+            "node": "Each email",
             "type": "main",
             "index": 0
           }
@@ -580,12 +630,47 @@
           }
         ]
       ]
+    },
+    "Each email": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Start a run for this email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start a run for this email": {
+      "main": [
+        [
+          {
+            "node": "Each email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One email": {
+      "main": [
+        [
+          {
+            "node": "Prepare email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
     "executionOrder": "v1",
     "saveDataErrorExecution": "all",
-    "saveDataSuccessExecution": "all"
+    "saveDataSuccessExecution": "all",
+    "callerPolicy": "workflowsFromSameOwner"
   },
   "pinData": {},
   "active": false

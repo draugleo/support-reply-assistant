@@ -7,6 +7,7 @@
 | Step | Node | Kind |
 | --- | --- | --- |
 | A new email arrives in the support inbox (polled every minute, unread, not from the store itself) | New support email | fixed rule |
+| Start a separate run of this workflow for each email, without waiting for it, so one email's pending review never holds up another | Each email, Start a run for this email, One email | fixed rule |
 | Drop auto-replies, no-reply senders and empty bodies; cut the quoted thread | Prepare email | fixed rule |
 | Retrieve, rerank and draft a cited reply or a handoff; write the run log | Draft reply (`POST /answer`) | AI step |
 | Reply or handoff? | Reply or handoff? | fixed rule |
@@ -62,6 +63,8 @@ Then check the run log: `.venv/Scripts/python src/runs_report.py --since <date>`
 Every `/answer` call writes one row to `runs`: the email, the decision, the draft, the 5 sources with rerank scores, citations, tokens and drafting time. The review adds the action (`approved`, `edited`, `rejected`, `handed_off`, `timed_out`), the final text, its similarity to the draft, the reviewer's note and the sent Gmail message ID. A repeat of the same Gmail message returns the stored draft instead of drafting again.
 
 ## Known limits
+
+- Each email makes two Voyage calls (embed and rerank). A Voyage account without a payment method has a very low rate limit, and each rate-limited call waits 65 s before retrying, so a few emails at once can push drafting past the 120 s limit on Draft reply. Add a payment method in the Voyage dashboard first.
 
 - The Slack message is plain mrkdwn in one block (about 2800 characters); a long email is cut in the message, but the form holds the full draft.
 - A run with no recorded review shows as `awaiting review` in `runs_report.py`; check those by hand.
