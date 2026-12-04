@@ -76,10 +76,24 @@ Judge: Claude Opus 5.5 at effort `high`, with a structured verdict (`correct`, `
 - **Failures left after v3 at high effort, and their fixes:** Q19, Q26 and Q35 were retrieval gaps. Q19's claim-steps chunk ranked 9th behind past tickets. Q26's sizing-guide chunk ranked 26th in vector search and was cut when the two lists were fused to 30. Q35 asks about a SKU (FT-OUT-02) that the parka's Details chunk never mentions. Q16's answer key needed the Edit order link, which is in `the-one-hour-window` chunk, not its labelled gold chunk. Q08 carried "both items" over from ticket FT-10002, and Q23 took a washing tip from a ticket in place of the care page's, although the right chunk was second in both. Fixes: retrieval run E (above: SKU expansion, a pool of 50, at most 2 tickets in the top 5); prompt v4, which adds "when a policy or product page covers a point, take the facts and the advice from it, not from a ticket"; and one label correction (next point).
 - **Label correction (Q16, tuning set):** `pol:order-changes-and-cancellations:the-one-hour-window` was moved from `also_relevant` to a second required gold group, because `expected_answer` needs its Edit order link. This makes Q16 stricter for retrieval, not easier. No held-out label was changed.
 - **Ticket cap:** with the pool of 50, Full recall@5 on the tuning set is 31/34 with no cap or a cap of 3, 32/34 with 2 and 34/34 with 1. A cap of 1 fixed Q19 but cost Q05 and Q29 on answers (95% correct against 98%), so the cap is 2. Q19 is the one remaining failure: the claim-steps chunk is still outside the top 5, and the draft says it does not have those details rather than inventing them.
-- **These figures are tuned on the 40 tuning questions** and will likely drop on the held-out 20, which have not been run.
+- **These figures are tuned on the 40 tuning questions.** The held-out 20 were run once in Phase 7 (below).
 - **Floor on the top rerank score: off (0).** On the tuning set a floor of 0.6458 would send 5 of 6 trick questions to a person without calling Claude and no answerable one, but the next score up is an answerable question (0.7133), and Claude handed off all 6 trick questions itself. A margin that thin on 40 questions is not worth the risk of sending real questions to a person, so the setting stays in `draft.py` (`MIN_TOP_SCORE`) unused.
 - **Number of chunks: kept at 5.** Before run E, full recall on the tuning set was 30/34 at 5 chunks, 31 at 8 and 32 at 10 (Voyage scores from the cache), too small a gain for the extra tickets it brings in. The ticket cap did more.
 - **Floor recheck with run E:** the highest trick score is now 0.6457 and the lowest answerable 0.7133 (`2026-12-03-2355`), the same thin gap, so the floor stays off.
+
+### Held-out run (Phase 7, 20 questions, scored once)
+
+Run once on 2026-12-04 with the settings kept after tuning (retrieval E, prompt v4, drafting effort `high`, at most 2 tickets, no floor). Nothing was changed after it.
+
+| Result file | What | Result |
+| --- | --- | --- |
+| `2026-12-04-2117-holdout.md` | Retrieval, 16 answerable | Full recall@5: E 94%, C 88%, A (vector only) 62%, B (hybrid) 56%; Recall@5 100% for all; Pool@30 88%; E misses part of Q39 |
+| `2026-12-04-2118-answers-holdout.md` | Answers, all 20 | Correct 95% (19/20), Faithful 100%, Right refusal 100% (all 4 trick questions handed off), no must-not said, every reply cited |
+
+- **The one failure, Q18:** the draft correctly says the Linen Camp Shirt is Final Sale and cannot be returned, but leaves out that the 1-year warranty still covers it. No warranty chunk was in the top 5. Checked by hand: the judge's verdict is right.
+- **Q39, checked by hand:** judged correct, and it is. The store-credit 10% bonus came from ticket FT-10133 because the policy chunk that states it was outside the top 5 (the retrieval partial above); the ticket states it as standing practice, not a one-off.
+- **Floor on held-out scores:** a floor of 0.6043 would have sent all 4 trick questions to a person before Claude and no answerable one. This is not used to change the setting: the held-out set is not for tuning, and the tuning gap was too thin.
+- **Tuning against held-out:** Correct 98% tuned vs 95% held out; Full recall@5 94% vs 94%. The drop is one question in each set.
 
 ## Checking the file
 
