@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from uuid import UUID
 
+import anthropic
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
@@ -83,6 +84,11 @@ def answer(req: AnswerRequest) -> dict:
                                    result=result, latency_ms=latency)
     except SystemExit as e:
         raise HTTPException(502, f"upstream error: {e}") from None
+    except anthropic.APIStatusError as e:
+        message = e.body.get("error", {}).get("message", str(e)) if isinstance(e.body, dict) else str(e)
+        raise HTTPException(502, f"Claude API error {e.status_code}: {message}") from None
+    except anthropic.APIConnectionError as e:
+        raise HTTPException(502, f"Claude API unreachable: {e}") from None
     return {**result, "run_id": run_id, "repeat": False, "latency_ms": latency,
             "review_text": runlog.review_text(req.sender, req.subject, req.body, result)}
 

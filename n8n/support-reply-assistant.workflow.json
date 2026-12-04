@@ -176,7 +176,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ action: !$json.data ? 'timeout' : (String($json.data.action || '').startsWith('Send') ? 'send' : 'reject'), final_text: ($json.data && $json.data.reply) || '', reviewer: 'slack form', note: ($json.data && $json.data.note) || '' }) }}",
+        "jsonBody": "={{ JSON.stringify((() => { const d = $json.data; if (!d) return { action: 'timeout', reviewer: 'slack form' }; const action = String(d['Decision'] ?? d.action ?? ''); return { action: action.startsWith('Send') ? 'send' : 'reject', final_text: d['Reply to send (edit it here if needed)'] ?? d.reply ?? '', reviewer: 'slack form', note: d['Note (optional, kept in the run log)'] ?? d.note ?? '' }; })()) }}",
         "options": {
           "timeout": 30000
         }
