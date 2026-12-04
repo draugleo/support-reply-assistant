@@ -34,19 +34,20 @@ Facts the portfolio's case-study skill needs, recorded as the build produces the
   - **One pending review held up other emails.** n8n ran every email from one Gmail poll as a single execution, so Material's open Slack review paused the Order status handoff in the same execution: it was labelled and posted 8 minutes after drafting, only once Material was reviewed. With a 24 h review limit this could hold a handoff for a day. Fix: the trigger now loops over the emails and starts a separate run of the same workflow for each, without waiting for it; the rest of the workflow starts from an "executed by another workflow" trigger. Tested with two emails in the same minute (above).
 - **Cloudflare Tunnel (Phase 6, set up 2026-12-04):** named tunnel `support-review` on a `review.` subdomain of the portfolio site's domain (DNS already on Cloudflare). Ingress passes only `^/webhook-waiting/` to n8n on `127.0.0.1:5678`; every other path is a 404 at Cloudflare. Checked from outside: the review-link path reaches n8n; the n8n editor, `/rest`, `/webhook/`, `/answer` and `/docs` return 404; the website on the same domain is unaffected. n8n is started with `WEBHOOK_URL` set to the review host. Confirmed 2026-12-04: the Wrong size, Material and Ripped jacket 6 reviews were opened and submitted through the review host. Not checked: a review from a phone on mobile data.
 - **Stages (Phase 6 design):** Gmail poll and filter = fixed rule; retrieve + rerank = fixed rule around two AI models (Voyage embeddings, Voyage rerank-3); draft or handoff = AI step (Claude Opus 5.5); routing on the decision = fixed rule; review = person (send, edit or reject); send, label and log = fixed rule.
+- **Held-out run (Phase 7, 2026-12-04, scored once, the headline figures):** the 20 held-out questions (16 answerable, 4 trick), with the settings kept after tuning and nothing changed afterwards. Retrieval: Full recall@5 94% (15/16) with run E, against 62% for vector only; Recall@5 100%. Answers: Correct 95% (19/20), Faithful 100% (20/20), Right refusal 100% (all 4 trick questions handed off), no must-not said, every reply cited. The one failure (Q18) left out that a Final Sale shirt is still under warranty; it said nothing wrong. Both the Q18 failure and the Q39 pass were checked by hand and agree with the judge. Drafting used 61,533 input and 10,019 output tokens for 20 questions. Tuned vs held-out: Correct 98% vs 95%, Full recall@5 94% vs 94%.
 - **Known limit:** the corpus and the questions were written by the same person with Claude, so questions may fit the documents better than real emails would.
 
 ## Still to collect
-- [ ] Home card category
-- [ ] The by-hand problem: how support replies are written today and what slips through
+- [x] Home card category: Customer Experience (chosen 2026-12-04)
+- [x] The by-hand problem (approved 2026-12-04; illustrative, the business is fictional): Fernhill Threads gets about 40 support emails a week, answered by the owner and one part-time helper. Each reply means searching the policy docs or digging through old emails for a similar case, about 6 to 8 minutes per email. The store has several look-alike rules (30 days to return, 14 days for a price adjustment, 7 days to report damage), and they're easy to mix up. Old replies are risky to copy: a past one-off exception can look like policy. When nobody knows the answer, the reply either waits or gets a guess.
 - [x] Exact AI per step: embeddings = Voyage `voyage-4` (fixed in Phase 3); rerank = Voyage `rerank-3` (best in Phase 4 tuning runs); drafting = Claude Opus 5.5, effort high, Citations (fixed in Phase 5); judge = Claude Opus 5.5, effort high (fixed in Phase 5)
 - [x] Every stage, tagged fixed rule / AI step / person (Phase 6 design, above)
 - [ ] Each test run's numbers, what failed, what was fixed; which figures were measured after tuning
 - [ ] Each claim and the test behind it
 - [ ] Limits
-- [ ] Rough estimate inputs: minutes per reply by hand x emails per week
+- [x] Rough estimate inputs (assumed, not measured; label as an estimate): 40 emails a week at 6 to 8 min by hand = about 4.5 h. With the assistant, about 80% get a draft (1 to 2 min to review; assumed, the live tests timed clicks, not reading) and about 20% go to a person (still 6 to 8 min) = about 1.5 to 2 h. Saves about 3 h a week, about 12 h a month. AI cost about 2 to 3 cents an email (20 held-out drafts used 61,533 input and 10,019 output tokens at Opus 5.5's $4 / $20 per million).
 - [ ] Loom share ID, cropped screenshots
-- [ ] Price tier
+- [x] Price tier: complete system with AI, from USD 1,500, fixed (same as every current case study)
 
 ## Run log
 | Date | Run | Set | Recall@5 | MRR | Notes |
@@ -63,3 +64,5 @@ Facts the portfolio's case-study skill needs, recorded as the build produces the
 | 2026-12-03 | Answers, prompt v4, retrieval E, max 2 tickets (kept) | tune (40) | - | - | Correct 98%, Faithful 100%, Right refusal 100%; only Q19 fails |
 | 2026-12-03 | Answers, prompt v4, retrieval E, max 1 ticket | tune (40) | - | - | Correct 95%, Faithful 100%, Right refusal 100%; Q05 Q29 fail |
 | 2026-12-04 | End to end: Gmail, n8n, Slack review, Gmail reply | 8 test emails (Q11, Q13, Q35, Q41, Q54) | - | - | All 6 review paths passed (approve, edit, reject, handoff, SKU, timeout) and one-run-per-email; drafting 6.2 to 8.5 s, one 70.7 s (Voyage rate limit) |
+| 2026-12-04 | E: SKU expansion, pool 50 + rerank-3, max 2 tickets (A 62%, B 56%, C 88%) | holdout (16 answerable) | 100% | 0.854 | Full recall@5 94%; partial Q39. Scored once |
+| 2026-12-04 | Answers, prompt v4, retrieval E, max 2 tickets | holdout (20) | - | - | Correct 95%, Faithful 100%, Right refusal 100%; no must-not; only Q18 fails. Scored once |
