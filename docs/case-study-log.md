@@ -18,7 +18,7 @@ Facts the portfolio's case-study skill needs, recorded as the build produces the
 - **Drafting (Phase 5, done 2026-12-03):** `src/draft.py` sends the top 5 reranked chunks to Claude Opus 5.5 (effort `high`) as separate documents with Citations on; Claude returns `DECISION: reply` (a cited customer email) or `DECISION: handoff` (a note for the agent). Served by FastAPI `POST /answer` (`src/app.py`) behind a shared `X-API-Key`; one request takes about 15 seconds. Judged by Claude Opus 5.5 (effort `high`, structured verdict) on the 40 tuning questions; 4 judge verdicts spot-checked by hand, all agreed (one lenient). Final tuning figures, after the fixes below: Correct 98%, Faithful 100%, Right refusal 100% (all 6 trick questions handed off), no must-not said, every reply cited. Tuning-set figures only; the held-out 20 have not been run.
 - **What failed in Phase 5 and what was fixed:** prompt v1 forbade using tickets unless a policy agreed, so drafts left out standing facts that only tickets hold (Correct 80%). v2 allowed ticket facts but not ticket outcomes (Correct 90%), and then a draft stated one past customer's situation as this customer's (Faithful 95%); v3 fenced that off. Raising drafting effort from medium to high took Faithful from 92% to 98%. The exception tickets were in the sources for Q04, Q05 and Q42 and were never offered as policy. Remaining misses are mostly retrieval gaps (Q19, Q26, Q35), where the draft deferred or handed off rather than guessing. A rerank-score floor for automatic handoff was tested and left off: the gap between trick and answerable scores was too thin (0.6458 vs 0.7133).
 - **Second round of fixes (Phase 5, 2026-12-03):** the six failures left after the first tuning were traced one by one. Retrieval changes: a SKU in the email is resolved to its product name and added to the query (Q35); the reranked pool grows from 30 to 50 (Q26's chunk was 26th in vector search and cut by the fusion); and the top 5 keeps at most 2 past tickets (Q16, and tickets crowding out policy in general). Full recall@5 went from 85% to 94% on the 34 answerable tuning questions. Prompt v4 prefers a policy or product page over a ticket when both cover a point (Q08, Q23). One tuning-set label was corrected: Q16's answer key needs the Edit order link, so its chunk became a required gold group. A cap of 1 ticket was also tried: it fixed Q19 but broke Q05 and Q29, so the cap is 2. Q19 is the one failure left: its claim-steps chunk still misses the top 5, and the draft says it does not have those details.
-- **Workflow (Phase 6, built and tested end to end 2026-12-04):** self-hosted n8n on the same PC calls the service on `127.0.0.1`; Gmail trigger, one n8n execution per email, `/answer`, a Slack message with a Review button that opens an n8n form holding the draft (send as is, edit, or reject; 24 h limit), a threaded Gmail reply, or a Needs a person label. Every email is one row in a `runs` table: draft, sources, scores, drafting time, review action (approved unchanged / edited / rejected / handed off / timed out), similarity of the sent text to the draft, sent message ID. Only n8n's signed review links are published through a Cloudflare Tunnel; the editor and the service return 404 from outside. Tested so far: the service endpoints against Supabase (repeat email returns the stored draft; empty reply, second review and sending a handoff are refused; one live draft took 10.6 s). The n8n workflow itself has not run yet.
+- **Workflow (Phase 6, built and tested end to end 2026-12-04):** self-hosted n8n on the same PC calls the service on `127.0.0.1`; Gmail trigger, one n8n execution per email, `/answer`, a Slack message with a Review button that opens an n8n form holding the draft (send as is, edit, or reject; 24 h limit), a threaded Gmail reply, or a Needs a person label. Every email is one row in a `runs` table: draft, sources, scores, drafting time, review action (approved unchanged / edited / rejected / handed off / timed out), similarity of the sent text to the draft, sent message ID. Only n8n's signed review links are published through a Cloudflare Tunnel; the editor and the service return 404 from outside. Service endpoints tested against Supabase first (repeat email returns the stored draft; empty reply, second review and sending a handoff are refused; one live draft took 10.6 s), then the whole workflow end to end (below).
 - **End-to-end tests (Phase 6, 2026-12-04, all passed):** test emails from a second Gmail address to the test inbox, tuning-set questions only. Runs created before 08:20 UTC on 2026-12-04 are setup debugging runs and do not count; the 8 runs after that are below.
   - Approve unchanged: Ripped jacket 5 (Q11) drafted in 7.3 s, approved in the Slack form, replied in the Gmail thread, logged approved with similarity 1.0.
   - Edit then send: Worn hoodie (Q41) drafted in 7.9 s, edited in the form, sent, logged edited with similarity 0.934.
@@ -42,12 +42,43 @@ Facts the portfolio's case-study skill needs, recorded as the build produces the
 - [x] The by-hand problem (approved 2026-12-04; illustrative, the business is fictional): Fernhill Threads gets about 40 support emails a week, answered by the owner and one part-time helper. Each reply means searching the policy docs or digging through old emails for a similar case, about 6 to 8 minutes per email. The store has several look-alike rules (30 days to return, 14 days for a price adjustment, 7 days to report damage), and they're easy to mix up. Old replies are risky to copy: a past one-off exception can look like policy. When nobody knows the answer, the reply either waits or gets a guess.
 - [x] Exact AI per step: embeddings = Voyage `voyage-4` (fixed in Phase 3); rerank = Voyage `rerank-3` (best in Phase 4 tuning runs); drafting = Claude Opus 5.5, effort high, Citations (fixed in Phase 5); judge = Claude Opus 5.5, effort high (fixed in Phase 5)
 - [x] Every stage, tagged fixed rule / AI step / person (Phase 6 design, above)
-- [ ] Each test run's numbers, what failed, what was fixed; which figures were measured after tuning
-- [ ] Each claim and the test behind it
-- [ ] Limits
+- [x] Each test run's numbers, what failed, what was fixed: the Run log below and the "What failed" entries above (Phases 4, 5 and 6). Which figures were measured after tuning: see "Tuned vs held-out figures" below.
+- [x] Each claim and the test behind it: see "Claims and evidence" below
+- [x] Limits: see "Limits" below
 - [x] Rough estimate inputs (assumed, not measured; label as an estimate): 40 emails a week at 6 to 8 min by hand = about 4.5 h. With the assistant, about 80% get a draft (1 to 2 min to review; assumed, the live tests timed clicks, not reading) and about 20% go to a person (still 6 to 8 min) = about 1.5 to 2 h. Saves about 3 h a week, about 12 h a month. AI cost about 2 to 3 cents an email (20 held-out drafts used 61,533 input and 10,019 output tokens at Opus 5.5's $4 / $20 per million).
 - [ ] Loom share ID, cropped screenshots
 - [x] Price tier: complete system with AI, from USD 1,500, fixed (same as every current case study)
+
+## Tuned vs held-out figures
+- **Measured after tuning, on data never used for tuning (headline):** the held-out 20, scored once on 2026-12-04 (`eval/results/2026-12-04-2117-holdout.md`, `2026-12-04-2118-answers-holdout.md`): Full recall@5 94% (15/16), vector only 62%; Correct 95% (19/20), Faithful 100%, Right refusal 100% (4/4 trick), no must-not, every reply cited, no trap chunk cited.
+- **Measured on the data the settings were tuned on (not headline):** the 40 tuning questions: Full recall@5 94% (run E), Correct 98%, Faithful 100%, Right refusal 100% (6/6 trick). Every earlier tuning run in the Run log is a step in tuning, not a result.
+- **Live workflow tests (tuning-set questions only):** the 8 end-to-end emails of 2026-12-04. These test the workflow paths and timing, not answer quality.
+
+## Claims and evidence
+Each claim on the case-study page and the test behind it, strongest evidence first.
+
+| Claim | Test behind it | Size |
+| --- | --- | --- |
+| Answers are correct and stick to the documents | Held-out run: Correct 19/20, Faithful 20/20, no must-not. The Q18 miss left out the warranty fact. Judged by Claude; Q18 and Q39 checked by hand, both agree | 20 questions |
+| Two searches plus a reranker find the right documents | Held-out run E: Full recall@5 15/16 (94%) against 10/16 (62%) for vector only | 16 questions |
+| Every fact links back to its source | Held-out run: 16/16 replies cite at least one source; no reply cites a trap chunk | 16 replies |
+| Nothing reaches a customer until a person presses Send | End-to-end tests: approve, edit, reject, handoff, SKU and timeout all ended as expected; only the approved and edited replies were sent; drafting 6.2 to 8.5 s except one 70.7 s run (Voyage rate limit, fixed) | 8 emails |
+| It hands off when the documents don't answer | Held-out run: 4/4 trick questions handed off; tuning set 6/6 | 4 questions (+6 tuning) |
+| One slow review never holds up other emails | Two emails in the same minute: the handoff was labelled and posted while the other draft waited for review | 1 test |
+| Old emails are examples, never policy | Exception tickets reached the sources for Q04, Q05 and Q42 (tuning) and none was offered as policy | 3 tuning questions |
+| Only the review form is reachable from outside | Checked from outside: review links open; the editor, `/rest`, `/webhook/`, `/answer` and `/docs` return 404. Three real reviews were submitted through the review host. Not checked: a phone on mobile data | Build check |
+| Saves about 3 h a week | Estimate only, from assumed inputs (see "Rough estimate inputs" above); review time was not measured | Not tested |
+
+## Limits
+- The store documents and the test questions were written by the same person with Claude, so the questions may fit the documents better than real customer emails would.
+- 20 held-out questions is a small set: one question moves Correct by 5 points.
+- Answer quality was graded by Claude (Opus 5.5) against the answer key, with 6 verdicts checked by hand (4 in tuning, 2 held out).
+- The time a person spends reading and checking a draft was not measured; the time-saved figure is an estimate.
+- The live tests used tuning-set questions from a test Gmail address: 8 emails, not real customer traffic.
+- The build runs on one PC that must stay on (n8n, the service and the tunnel); a client deployment would need a server. Gmail is polled once a minute.
+- Retrieval still misses some multi-part answers (Q19 in tuning, partial Q39 held out); the draft then defers or leaves the detail out rather than guessing.
+- A review from a phone on mobile data was not tested.
+- Voyage without a payment method slows drafts badly when emails arrive together; the account needs a payment method.
 
 ## Run log
 | Date | Run | Set | Recall@5 | MRR | Notes |
