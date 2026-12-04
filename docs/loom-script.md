@@ -2,6 +2,8 @@
 
 Target length: 2.5 to 3 minutes. Three test emails: one approved as is, one edited, and one the assistant hands to a person. All three are from the tuning set and passed in the end-to-end tests on 2026-12-04.
 
+The lines are written the way you'd explain it to a friend. You don't need to read them word for word: keep the facts and numbers the same, and say the rest your own way.
+
 ## Before you record
 
 - [ ] The Python service, n8n (started with `WEBHOOK_URL` set) and the Cloudflare tunnel are running, and the workflow is published.
@@ -29,14 +31,14 @@ Target length: 2.5 to 3 minutes. Three test emails: one approved as is, one edit
 **Screen:** the store's test inbox.
 
 **Say:**
-> This is the support inbox for Fernhill Threads, a small clothing brand. Every reply means digging through policy docs or old emails, and the rules are easy to mix up: 30 days to return, 14 days for a price drop, 7 days to report damage. I built an assistant that drafts each reply from the store's own documents, and a person approves every one before it's sent.
+> So this is the support inbox for Fernhill Threads. It's a small clothing brand. The annoying part is that every reply means digging through policy docs or old emails, and the rules are really easy to mix up: 30 days to return, 14 for a price drop, 7 to report damage. So I built an assistant that drafts the reply from the store's own documents, and a person still approves every one before it goes out.
 
 ### 2. A customer writes in (0:20 to 0:35)
 
 **Screen:** the customer's Gmail. Send email 1, "Ripped jacket".
 
 **Say:**
-> Here's a customer whose jacket arrived ripped. I'll send that in.
+> Okay, let's pretend I'm a customer. My jacket just showed up ripped, so I'll send that in.
 
 **Cut the wait** until the Slack message appears.
 
@@ -45,45 +47,45 @@ Target length: 2.5 to 3 minutes. Three test emails: one approved as is, one edit
 **Screen:** Slack. Point to the customer's email, the draft and the sources it used.
 
 **Say:**
-> A few seconds later, the draft is waiting in Slack. It found the damaged-package policy, so it asks for photos within 7 days of delivery. That's the rule that matters here, not the 30-day return window. Every fact in the draft is linked to the document it came from, so the reviewer can check it at a glance.
+> And a few seconds later, the draft's sitting in Slack. What I like is that it picked up the damaged-package policy, so it asks for photos within 7 days of delivery. That's the rule that actually matters here, not the 30-day return window. And see these sources? Every fact in the draft links back to the doc it came from, so whoever's reviewing can check it really quickly.
 
 **Screen:** click Review. The form opens with the draft filled in. Choose Send as is and submit.
 
 **Say:**
-> It's right, so I send it as is.
+> Looks right to me, so I'll just send it as is.
 
 ### 4. The reply goes out (1:10 to 1:25)
 
 **Screen:** the customer's Gmail. Open the thread and show the reply under the original email.
 
 **Say:**
-> The customer gets the reply in the same email thread, from the store's address. Nothing goes out unless a person presses Send.
+> And here's the customer's side. The reply lands in the same thread, from the store's address. Nothing goes out unless someone actually hits Send.
 
 ### 5. Editing a draft (1:25 to 1:55)
 
 **Screen:** send email 2, "Worn hoodie". Cut the wait. In Slack, click Review.
 
 **Say:**
-> This customer wants to return a hoodie they've worn. The draft says no, because returns must be unworn, and it points to the 1-year warranty in case there's a fault. I want a friendlier line, so I'll edit it right here.
+> Let's try a trickier one. This customer wants to return a hoodie they've already worn. The draft says no, since returns have to be unworn, but it mentions the 1-year warranty in case something's actually wrong with it. I'd like it to sound a bit friendlier, so I'll just tweak it right here.
 
 **Screen:** add one sentence (for example, "If you'd like help finding a better fit, just reply and we'll suggest a size."), then Send.
 
 **Say:**
-> The edited version is what goes out. The system also records that I changed it, so the store can see how often drafts need fixing.
+> So my edited version is what goes out. It also keeps track that I changed it, so the store can see how often the drafts need fixing.
 
 ### 6. When it doesn't know (1:55 to 2:25)
 
 **Screen:** send email 3, "Order status". Cut the wait. Show the Slack message (a note for the team, with no draft) and the "Needs a person" label in the store's inbox.
 
 **Say:**
-> Now a question the documents can't answer: where's my order? The assistant can't see live orders, so it doesn't guess. It labels the email "Needs a person" and posts a note to the team instead of a reply.
+> Now this is the part I care about most. "Where's my order?" The documents can't answer that, because the assistant can't see live orders. So instead of guessing, it labels the email "Needs a person" and drops a note for the team. No draft at all.
 
 ### 7. Results and close (2:25 to 2:50)
 
 **Screen:** the store's inbox, or the case-study page if it's live by then.
 
 **Say:**
-> I tested it on 20 questions it had never seen. 19 replies were correct, none contained a made-up fact, and every question it couldn't answer went to a person. For a store getting about 40 emails a week, that's around 3 hours saved every week. The full write-up is in the case study.
+> So how well does it actually work? I tested it on 20 questions it had never seen before. 19 of the replies were correct, none of them had a made-up fact, and every question it couldn't answer went to a person. For a store getting around 40 emails a week, that works out to about 3 hours saved every week. If you want the full details, it's all in the case study.
 
 ## Screenshots for the case study
 
