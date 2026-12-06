@@ -40,7 +40,13 @@ Nothing reaches the customer unless a person chose Send in the form.
    cloudflared tunnel create support-review
    cloudflared tunnel route dns support-review review.<your-domain>
    ```
-   Copy `cloudflared-config.example.yml` to `%USERPROFILE%\.cloudflared\config.yml`, fill in the tunnel ID and hostname, and run `cloudflared tunnel run support-review`. Start n8n with `WEBHOOK_URL=https://review.<your-domain>/` so the links it puts in Slack use that host. The tunnel passes only `/webhook-waiting/...`, the signed per-review form links; the n8n editor and the Python service return 404 from outside.
+   Copy `cloudflared-config.example.yml` to `%USERPROFILE%\.cloudflared\config.yml`, fill in the tunnel ID and hostname, and run `cloudflared tunnel run support-review`. Start n8n from PowerShell like this:
+   ```powershell
+   $env:N8N_LISTEN_ADDRESS = "127.0.0.1"
+   $env:WEBHOOK_URL = "https://review.<your-domain>/"
+   n8n start
+   ```
+   `WEBHOOK_URL` makes the links n8n puts in Slack use the tunnel host. `N8N_LISTEN_ADDRESS` keeps n8n off your local network: without it n8n listens on every network connection, and on a Wi-Fi set as Public, Windows Firewall lets other devices on the same Wi-Fi reach the editor. Both lines must use the `$env:` form, in the same window as `n8n start`; Command Prompt's `set NAME=value` does not pass the setting to n8n from PowerShell. To check, `netstat -ano | findstr :5678` should show `127.0.0.1:5678` and no `0.0.0.0:5678`. The tunnel passes only `/webhook-waiting/...`, the signed per-review form links; the n8n editor and the Python service return 404 from outside.
 7. Activate the workflow.
 
 ## End-to-end test
