@@ -46,7 +46,7 @@ Facts the portfolio's case-study skill needs, recorded as the build produces the
 - [x] Each claim and the test behind it: see "Claims and evidence" below
 - [x] Limits: see "Limits" below
 - [x] Rough estimate inputs (assumed, not measured; label as an estimate): 40 emails a week at 6 to 8 min by hand = about 4.5 h. With the assistant, about 80% get a draft (1 to 2 min to review; assumed, the live tests timed clicks, not reading) and about 20% go to a person (still 6 to 8 min) = about 1.5 to 2 h. Saves about 3 h a week, about 12 h a month. AI cost about 2 to 3 cents an email (20 held-out drafts used 61,533 input and 10,019 output tokens at Opus 5.5's $4 / $20 per million).
-- [ ] Loom share ID, cropped screenshots
+- [x] Loom share ID, cropped screenshots: https://www.loom.com/share/f188c7042e0f4b0daa0b62df2d12c654 (added to the case-study page 2026-12-06 with a poster from the video, two Slack screenshots and a home card image). The video and screenshots show prompt v5 drafts; the page figures are from v4
 - [x] Price tier: complete system with AI, from USD 1,500, fixed (same as every current case study)
 
 ## Tuned vs held-out figures
