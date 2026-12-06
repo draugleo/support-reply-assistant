@@ -6,7 +6,11 @@ The lines are written the way you'd explain it to a friend. You don't need to re
 
 ## Before you record
 
-- [ ] The Python service, n8n (started with `WEBHOOK_URL` set) and the Cloudflare tunnel are running, and the workflow is published.
+- [ ] Start these three, each in its own terminal, and leave them open while you record. If one is down, the email fails with `ECONNREFUSED 127.0.0.1:8000` in Slack (the service) or the Review link shows Cloudflare Error 1033 (the tunnel).
+  1. n8n, with `WEBHOOK_URL=https://review.marloiemenchavez.com/` set so Slack links use the tunnel host. Check that the workflow is published.
+  2. The Python service, from the repo folder: `.venv/Scripts/python -m uvicorn app:app --app-dir src --host 127.0.0.1 --port 8000`. Wait for `Uvicorn running on http://127.0.0.1:8000` (about 20 seconds, while it connects to Supabase).
+  3. The Cloudflare tunnel: `cloudflared tunnel run support-review`. Wait for `Registered tunnel connection` lines.
+- [ ] Send one throwaway test email and open its Review link from Slack before you start recording, to confirm all three are working.
 - [ ] Review limit is back to 24 h.
 - [ ] Open these tabs, in this order:
   1. The customer's Gmail (the second address), with a new email ready to write.
